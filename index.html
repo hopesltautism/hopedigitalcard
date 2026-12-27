@@ -330,4 +330,397 @@
   <div id="tiktokModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)closeModal('tiktokModal')">
     <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 gap-2">
-      
+            <section class="grid grid-cols-2 gap-3 mt-7">
+        <button type="button" onclick="shareOnWhatsApp()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer">
+          <span>↗</span>
+          <span id="lblShareBtn">SHARE CARD</span>
+        </button>
+
+        <button type="button" onclick="openQrModal()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer">
+          <span>▣</span>
+          <span id="lblQrBtn">QR CODE</span>
+        </button>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-8 pt-5 border-t border-slate-100 text-center text-xs text-slate-500 space-y-1">
+        <p class="font-semibold text-slate-700">Annaxy/H-80, Jail Road, Sargodha • hopeslt.com</p>
+        <p id="lblFooterNote">HOPE | Speech, Hearing &amp; Autism Care Center — Sargodha</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg"></div>
+
+  <!-- TikTok Profile & Videos Modal -->
+  <div id="tiktokModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)closeModal('tiktokModal')">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">@hope.speech.autism</h3>
+          <p class="text-xs text-slate-500">Hope Speech &amp; Autism Sargodha — TikTok Showcase</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="https://www.tiktok.com/@hope.speech.autism" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+            Open TikTok Profile
+          </a>
+          <button type="button" onclick="closeModal('tiktokModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <form onsubmit="addTikTokVideo(event)" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Add / Save Video Link</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="ttTitleInput" type="text" required placeholder="Video title (e.g., Speech Activity)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="ttUrlInput" type="url" required placeholder="https://www.tiktok.com/@hope.speech.autism/video/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold hover:bg-indigo-800 transition cursor-pointer">
+              Save Video
+            </button>
+          </div>
+        </form>
+
+        <div id="tiktokVideoList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-4" onclick="if(event.target===this)closeModal('qrModal')">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 p-6 text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Digital Card QR</h3>
+        <button type="button" onclick="closeModal('qrModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex justify-center">
+        <canvas id="qrCanvas" width="236" height="236" class="rounded-2xl border border-slate-200 bg-white p-2"></canvas>
+      </div>
+
+      <p id="qrUrlText" class="text-[11px] text-slate-500 break-all select-all bg-slate-50 rounded-xl px-3 py-2 border border-slate-200"></p>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="copyCardLink()" class="py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition cursor-pointer">
+          Copy Link
+        </button>
+        <button type="button" onclick="downloadQrImage()" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition cursor-pointer">
+          Download QR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Assistant Modal -->
+  <div id="chatmodal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)closeModal('chatmodal')">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 h-[82vh] max-h-[680px] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-emerald-50/60">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">HOPE AI Assistant</h3>
+          <p class="text-xs text-slate-600">Ask about therapy services, location, or contact (0300 6105139)</p>
+        </div>
+        <button type="button" onclick="closeModal('chatmodal')" class="w-8 h-8 rounded-full bg-white text-slate-700 font-bold border border-slate-200 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+        <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 shadow-sm">
+          Assalam-o-Alaikum! Welcome to <strong>HOPE | Speech, Hearing &amp; Autism Care Center</strong> (Sargodha). Tap or type a service below to learn how we support children and families.
+        </div>
+      </div>
+
+      <div id="serviceSuggestionsBar" class="hidden px-3 pt-2 pb-1.5 border-t border-slate-100 bg-white">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="suggestionChips"></div>
+      </div>
+
+      <form onsubmit="sendAiMessage(event)" class="p-3 border-t border-slate-200 bg-white flex items-center gap-2">
+        <input id="aiInput" type="text" autocomplete="off" onfocus="showSuggestions()" oninput="showSuggestions()" placeholder="Ask about speech, autism, hearing, timing..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition cursor-pointer">
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_DISPLAY = "0300 6105139";
+    const PHONE_RAW = "03006105139";
+    const TIKTOK_PROFILE_URL = "https://www.tiktok.com/@hope.speech.autism";
+    const STORAGE_KEY_VIDEOS = "hope_tiktok_videos_v1";
+
+    function getLiveCardUrl() {
+      const loc = window.location;
+      if (loc && (loc.protocol === "http:" || loc.protocol === "https:")) {
+        return loc.href;
+      }
+      return "https://hopeslt.com/";
+    }
+
+    const SERVICES = [
+      {
+        enTitle: "Speech & Language Therapy",
+        urTitle: "اسپیچ اور لینگویج تھراپی",
+        enDesc: "Articulation, expressive & receptive language, fluency, and social communication.",
+        urDesc: "بولنے کی صفائی، زبان کی سمجھ بوجھ، روانی اور سماجی رابطے کی تھراپی۔",
+        info: "Speech & Language Therapy helps children build clear articulation, vocabulary, comprehension, and everyday communication skills."
+      },
+      {
+        enTitle: "Hearing Assessment & Rehabilitation",
+        urTitle: "سماعت کا معائنہ اور بحالی",
+        enDesc: "Hearing screening, auditory training, and listening support for clearer sound access.",
+        urDesc: "سماعت کی جانچ، سننے کی مشقیں اور آواز کو بہتر طور پر سمجھنے میں مدد۔",
+        info: "Hearing Assessment & Rehabilitation supports early identification of hearing needs along with auditory training and family guidance."
+      },
+      {
+        enTitle: "Autism & ABA Support",
+        urTitle: "آٹزم اور اے بی اے سپورٹ",
+        enDesc: "Structured, compassionate behavioral and communication support tailored to each child.",
+        urDesc: "ہر بچے کی ضرورت کے مطابق منظم، ہمدردانہ رویے اور رابطے کی رہنمائی۔",
+        info: "Autism & ABA Support uses positive, structured, child-friendly strategies to encourage communication, play, and daily routines."
+      },
+      {
+        enTitle: "Occupational Therapy",
+        urTitle: "آکوپیشنل تھراپی",
+        enDesc: "Fine motor skills, sensory integration, hand coordination, and daily living tasks.",
+        urDesc: "ہاتھوں کی مہارت، حسی توازن اور روزمرہ کے کاموں میں خود مختاری۔",
+        info: "Occupational Therapy focuses on sensory processing, fine and gross motor coordination, and independence in daily activities."
+      },
+      {
+        enTitle: "Special Education & IEPs",
+        urTitle: "اسپیشل ایجوکیشن اور آئی ای پیز",
+        enDesc: "Individualized Education Plans aligned with each learner's strengths and pace.",
+        urDesc: "بچے کی صلاحیت اور رفتار کے مطابق انفرادی تعلیمی منصوبے (IEPs)۔",
+        info: "Special Education & IEPs provide personalized learning goals in literacy, numeracy, attention, and classroom readiness."
+      },
+      {
+        enTitle: "Physiotherapy & Rehabilitation",
+        urTitle: "فزیوتھراپی اور بحالی",
+        enDesc: "Posture, balance, mobility, and physical strength support in a safe setting.",
+        urDesc: "جسمانی توازن، حرکت، پٹھوں کی مضبوطی اور بحالی کے لیے محفوظ رہنمائی۔",
+        info: "Physiotherapy & Rehabilitation supports posture, balance, motor strength, and comfortable movement."
+      },
+      {
+        enTitle: "Early Intervention",
+        urTitle: "ابتدائی مداخلت (Early Intervention)",
+        enDesc: "Timely developmental support in early childhood for stronger long-term progress.",
+        urDesc: "بچپن کے ابتدائی برسوں میں بروقت رہنمائی تاکہ بہتر ترقی ہو سکے۔",
+        info: "Early Intervention offers early developmental support for young children showing speech, social, or motor delays."
+      },
+      {
+        enTitle: "Parent Guidance & Training",
+        urTitle: "والدین کی رہنمائی اور تربیت",
+        enDesc: "Practical home strategies so parents can reinforce progress every day.",
+        urDesc: "گھر پر بچوں کے ساتھ مشق کرنے کے آسان طریقے تاکہ روزانہ بہتری آئے۔",
+        info: "Parent Guidance & Training equips parents and caregivers with practical home routines to reinforce therapy goals."
+      }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      { title: "Hope Speech & Autism Sargodha — Profile", url: TIKTOK_PROFILE_URL },
+      { title: "Speech & Communication Activities", url: TIKTOK_PROFILE_URL },
+      { title: "Autism & Early Learning Support", url: TIKTOK_PROFILE_URL }
+    ];
+
+    let currentLang = "en";
+
+    function initEmblems() {
+      const svgEl = document.getElementById("heroHopeSvg");
+      const imgEl = document.getElementById("websiteEmblemImg");
+      if (svgEl && imgEl) {
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(svgEl);
+        imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+      }
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      if (!grid) return;
+      grid.innerHTML = SERVICES.map((s, idx) => {
+        const title = currentLang === "ur" ? s.urTitle : s.enTitle;
+        const desc = currentLang === "ur" ? s.urDesc : s.enDesc;
+        return `
+          <button
+            type="button"
+            onclick="askAboutService(${idx})"
+            class="text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-sm transition cursor-pointer flex flex-col justify-between ${currentLang === "ur" ? "urdu-font" : ""}"
+          >
+            <div>
+              <div class="text-xs font-extrabold text-slate-900">${title}</div>
+              <p class="mt-1.5 text-[11.5px] text-slate-600 leading-relaxed">${desc}</p>
+            </div>
+            <span class="mt-3 inline-block text-[10.5px] font-bold text-indigo-700">
+              ${currentLang === "ur" ? "مزید جانیں ←" : "Ask AI →"}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "ur" : "en";
+      const isUr = currentLang === "ur";
+      document.documentElement.lang = isUr ? "ur" : "en";
+      document.documentElement.dir = isUr ? "rtl" : "ltr";
+
+      document.getElementById("langToggleBtn").textContent = isUr ? "English" : "اردو";
+      document.getElementById("lblLocationTop").textContent = isUr ? "سرگودھا • پاکستان" : "SARGODHA • PAKISTAN";
+      document.getElementById("lblAiBtn").textContent = isUr ? "اے آئی اسسٹنٹ" : "AI Assistant";
+      document.getElementById("lblTitle").textContent = isUr ? "ہوپ سینٹر (HOPE CENTER)" : "HOPE CENTER";
+      document.getElementById("lblSubtitle").textContent = isUr ? "اسپیچ • سماعت • آٹزم کیئر" : "SPEECH • HEARING • AUTISM CARE";
+      document.getElementById("lblTagline").textContent = isUr
+        ? "ہمدردانہ نگہداشت، روشن تر امکانات"
+        : "Compassionate Care. Brighter Possibilities.";
+      document.getElementById("lblIntro").textContent = isUr
+        ? "ذاتی توجہ، خاندانی رہنمائی اور محبت بھرے ماحول کے ذریعے بچوں کی بات چیت، سیکھنے اور خود مختاری میں مدد۔"
+        : "Supporting communication, learning and independence through personalized therapy, family guidance and a caring environment.";
+      document.getElementById("lblConnectTitle").textContent = isUr ? "ہوپ سے رابطہ کریں" : "Connect With Hope";
+      document.getElementById("lblCallLabel").textContent = isUr ? "فون نمبر" : "CALL NUMBER";
+      document.getElementById("lblServicesTitle").textContent = isUr ? "ہماری تھراپی اور معاون خدمات" : "OUR THERAPY & SUPPORT";
+      document.getElementById("lblShareBtn").textContent = isUr ? "واٹس ایپ شیئر" : "SHARE CARD";
+      document.getElementById("lblQrBtn").textContent = isUr ? "کیو آر کوڈ" : "QR CODE";
+      document.getElementById("lblFooterNote").textContent = isUr
+        ? "ہوپ | اسپیچ، ہیئرنگ اینڈ آٹزم کیئر سینٹر — سرگودھا"
+        : "HOPE | Speech, Hearing & Autism Care Center — Sargodha";
+
+      [
+        "lblLocationTop", "lblTitle", "lblSubtitle", "lblTagline",
+        "lblIntro", "lblConnectTitle", "lblCallLabel", "lblServicesTitle",
+        "lblShareBtn", "lblQrBtn", "lblFooterNote"
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("urdu-font", isUr);
+      });
+
+      renderServices();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2400);
+    }
+
+    function copyNumber() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PHONE_RAW).catch(() => {});
+      }
+      showToast(`Copied: ${PHONE_DISPLAY}`);
+    }
+
+    function shareOnWhatsApp() {
+      const cardUrl = getLiveCardUrl();
+      const text = `HOPE | Speech, Hearing & Autism Care Center (Sargodha)\nContact: ${PHONE_DISPLAY}\nDigital Card: ${cardUrl}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+    }
+
+    function getStoredVideos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_VIDEOS);
+        if (!raw) return DEFAULT_VIDEOS.slice();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_VIDEOS.slice();
+      } catch (_) {
+        return DEFAULT_VIDEOS.slice();
+      }
+    }
+
+    function saveStoredVideos(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function renderTikTokVideos() {
+      const listEl = document.getElementById("tiktokVideoList");
+      if (!listEl) return;
+      const videos = getStoredVideos();
+      listEl.innerHTML = videos.map((v, i) => `
+        <div class="rounded-2xl border border-slate-200 bg-white p-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title)}</div>
+            <a href="${escapeAttr(v.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-indigo-700 hover:underline truncate block">
+              ${escapeHtml(v.url)}
+            </a>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="${escapeAttr(v.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800">
+              Watch
+            </a>
+            ${i >= DEFAULT_VIDEOS.length ? `<button type="button" onclick="removeTikTokVideo(${i})" class="px-2 py-1.5 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold hover:bg-red-100 cursor-pointer">✕</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openTikTokModal() {
+      renderTikTokVideos();
+      openModal("tiktokModal");
+    }
+
+    function addTikTokVideo(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById("ttTitleInput");
+      const urlInput = document.getElementById("ttUrlInput");
+      const title = (titleInput.value || "").trim();
+      const url = (urlInput.value || "").trim();
+      if (!title || !url) return;
+      const videos = getStoredVideos();
+      videos.unshift({ title, url });
+      saveStoredVideos(videos);
+      titleInput.value = "";
+      urlInput.value = "";
+      renderTikTokVideos();
+      showToast("Video saved");
+    }
+
+    function removeTikTokVideo(index) {
+      const videos = getStoredVideos();
+      videos.splice(index, 1);
+      saveStoredVideos(videos);
+      renderTikTokVideos();
+    }
+
+    function drawQrMatrix(canvas, text) {
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const modules = 25;
+      const margin = 16;
+      const cell = (size - margin * 2) / modules;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const matrix = Array.from({ length: modules }, () => Array(modules).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+         
