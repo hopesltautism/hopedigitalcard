@@ -1,726 +1,814 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f8fc">
+  <meta name="description" content="HOPE Speech, Hearing & Autism Care Center in Sargodha, Pakistan. Compassionate therapy, family guidance and support.">
+  <link rel="icon" href="data:,">
   <title>HOPE | Speech, Hearing &amp; Autism Care Center — Sargodha</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --hope-navy: #232c86;
-      --hope-red: #dc2626;
-      --hope-gold: #facc15;
+      color-scheme: light;
+      --navy: #142d4e;
+      --blue: #2389c5;
+      --sky: #eaf6fc;
+      --green: #18875b;
+      --ink: #192c3d;
+      --muted: #687b8d;
+      --line: #e2eaf0;
+      --surface: #fff;
+      --page: #f3f8fc;
+      --shadow: 0 18px 55px rgba(24, 57, 83, .10);
     }
-
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; }
     body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f3f5f8;
-      color: #0f172a;
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 0, #e6f6fc 0, var(--page) 55%, #f7fafc 100%);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .urdu-font {
-      font-family: "Noto Nastaliq Urdu", "Inter", system-ui, sans-serif;
-      line-height: 2;
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .page { width: min(100% - 28px, 900px); margin: 28px auto; }
+    .card {
+      overflow: hidden;
+      padding: clamp(20px, 5vw, 48px);
+      border: 1px solid rgba(220, 232, 240, .9);
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
     }
-
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .location-label { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    .location-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px #e8f5fb; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .button {
+      display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+      color: var(--ink); font-size: 12px; font-weight: 750; text-decoration: none; cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .button:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(25, 55, 78, .1); }
+    .button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #84c8e8; outline-offset: 3px; }
+    .button-assistant { border-color: #c7ead9; background: #eefaf3; color: #176642; }
+    .hero { padding-top: 32px; text-align: center; }
     .emblem-frame {
-      width: 248px;
-      height: 248px;
-      border-radius: 9999px;
-      background: #ffffff;
-      padding: 4px;
-      box-shadow: 0 12px 30px rgba(35, 44, 134, 0.14), 0 0 0 2px rgba(35, 44, 134, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid; width: clamp(210px, 61vw, 270px); aspect-ratio: 1; place-items: center;
+      margin: 0 auto 21px; padding: 6px; border: 1px solid #dceaf2; border-radius: 50%;
+      background: white; box-shadow: 0 12px 32px rgba(28, 86, 119, .15);
     }
-
-    @media (min-width: 640px) {
-      .emblem-frame {
-        width: 272px;
-        height: 272px;
-      }
+    .emblem-frame svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    h1 { margin: 0; color: var(--navy); font-size: clamp(27px, 6vw, 38px); font-weight: 900; letter-spacing: .13em; }
+    .subtitle { margin: 8px 0 0; color: #698197; font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+    .tagline { display: inline-flex; margin-top: 17px; padding: 9px 15px; border: 1px solid #c8e9d9; border-radius: 999px; background: #effaf4; color: #176642; font-size: 13px; font-weight: 750; }
+    .intro { max-width: 590px; margin: 13px auto 0; color: #5d7183; font-size: 14px; line-height: 1.75; }
+    .section { margin-top: 36px; }
+    .section-heading { margin: 0 0 15px; color: #738495; text-align: center; font-size: 11px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+    .connect-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .connect-card {
+      display: flex; min-height: 122px; flex-direction: column; align-items: center; justify-content: center;
+      padding: 13px 8px; border: 1px solid var(--line); border-radius: 19px; background: #fff;
+      text-align: center; text-decoration: none; cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
     }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .connect-card:hover { transform: translateY(-2px); border-color: #b8d9eb; box-shadow: 0 8px 20px rgba(32, 79, 108, .08); }
+    .social-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 8px; border-radius: 50%; background: #eef7fb; color: var(--blue); }
+    .social-icon svg { width: 22px; height: 22px; }
+    .social-name { color: var(--ink); font-size: 13px; font-weight: 800; }
+    .social-detail { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .web-badge { width: 43px; height: 43px; margin-bottom: 7px; }
+    .phone-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 18px; background: #f7fafc; }
+    .phone-info { display: flex; align-items: center; gap: 11px; }
+    .phone-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #e6f6ed; color: #18875b; }
+    .phone-caption { color: #778999; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+    .phone-number { display: inline-block; margin-top: 3px; color: var(--ink); font-size: 16px; font-weight: 850; text-decoration: none; }
+    .phone-actions { display: flex; gap: 7px; }
+    .button-call { border-color: var(--navy); background: var(--navy); color: white; }
+    .button-copy { background: white; }
+    .services-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .service-card {
+      display: flex; width: 100%; min-height: 150px; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px;
+      border: 1px solid var(--line); border-radius: 18px; background: white; text-align: start;
+      cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .service-card:hover { transform: translateY(-2px); border-color: #badced; box-shadow: 0 7px 18px rgba(32, 79, 108, .07); }
+    .service-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: #edf7fb; color: #287dac; }
+    .service-icon svg { width: 22px; height: 22px; }
+    .service-title { margin: 1px 0 5px; color: var(--ink); font-size: 13px; font-weight: 850; }
+    .service-description { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .service-link { display: inline-block; margin-top: 7px; color: #277dac; font-size: 10px; font-weight: 800; }
+    .bottom-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 27px; }
+    .bottom-actions .button { min-height: 48px; border-radius: 15px; font-size: 12px; letter-spacing: .04em; }
+    .button-share { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .button-qr { border-color: var(--green); background: var(--green); color: #fff; }
+    footer { margin-top: 29px; padding-top: 17px; border-top: 1px solid #edf1f4; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.7; }
+    footer p { margin: 3px 0; }
+    .footer-address { color: #425a6d; font-weight: 750; }
+    .modal { position: fixed; z-index: 20; inset: 0; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(10, 27, 42, .58); }
+    .modal.is-open { display: flex; }
+    .dialog { display: flex; width: min(100%, 560px); max-height: min(88vh, 760px); flex-direction: column; overflow: hidden; border: 1px solid #dce5eb; border-radius: 24px; background: white; box-shadow: 0 24px 80px rgba(0, 0, 0, .22); }
+    .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 19px; border-bottom: 1px solid #e9eef2; background: #f8fbfd; }
+    .dialog-title { margin: 0; color: var(--navy); font-size: 15px; font-weight: 850; }
+    .dialog-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .icon-button { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; color: #42576a; font-size: 18px; cursor: pointer; }
+    .dialog-body { overflow-y: auto; padding: 18px; }
+    .profile-link { display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px; border-radius: 11px; background: var(--navy); color: #fff; font-size: 11px; font-weight: 750; text-decoration: none; }
+    .video-form { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #f7fafc; }
+    .form-label { color: #607284; font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .input { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #d5e0e8; border-radius: 11px; background: white; color: var(--ink); font-size: 12px; }
+    .form-fields { display: grid; gap: 8px; }
+    .video-list { display: grid; gap: 9px; margin-top: 14px; }
+    .video-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 13px; }
+    .video-meta { min-width: 0; }
+    .video-title { overflow: hidden; color: var(--ink); font-size: 12px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+    .video-url { display: block; overflow: hidden; margin-top: 3px; color: #287dac; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .video-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+    .small-button { min-height: 32px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); font-size: 10px; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .small-button-delete { border-color: #f4d4d4; background: #fff4f4; color: #a63030; }
+    .empty-state { margin: 0; padding: 16px; color: var(--muted); text-align: center; font-size: 12px; }
+    .qr-dialog { width: min(100%, 390px); text-align: center; }
+    .qr-wrap { display: grid; place-items: center; min-height: 260px; }
+    #qrCanvas { display: block; width: 256px; height: 256px; max-width: 100%; border-radius: 12px; }
+    .qr-url { margin: 0 0 13px; padding: 9px 10px; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 11px; background: #f7fafc; color: var(--muted); font-size: 10px; }
+    .qr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chat-dialog { width: min(100%, 520px); height: min(690px, 84vh); }
+    .chat-messages { display: flex; flex: 1; flex-direction: column; gap: 10px; overflow-y: auto; padding: 16px; background: #f8fafb; }
+    .message { max-width: 88%; padding: 11px 13px; border: 1px solid #e2eaf0; border-radius: 15px; background: white; color: #354b5d; font-size: 12px; line-height: 1.6; white-space: pre-wrap; }
+    .message-user { align-self: flex-end; border-color: #d4ecdf; background: #eff9f3; }
+    .chat-compose { padding: 10px 12px 12px; border-top: 1px solid #e7edf1; background: white; }
+    .suggestions { display: flex; gap: 6px; overflow-x: auto; padding: 1px 1px 9px; scrollbar-width: none; }
+    .suggestions:empty { display: none; }
+    .suggestion { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #d8e8f1; border-radius: 999px; background: #f5fbfe; color: #276f98; font-size: 10px; font-weight: 750; cursor: pointer; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form .input { flex: 1; min-width: 0; }
+    .toast { position: fixed; z-index: 40; right: 16px; bottom: 16px; left: 16px; width: fit-content; max-width: calc(100% - 32px); margin: auto; padding: 11px 16px; border-radius: 999px; background: #142d4e; color: #fff; box-shadow: 0 8px 28px rgba(15, 35, 52, .2); font-size: 12px; font-weight: 750; text-align: center; }
+    .toast[hidden] { display: none; }
+    .urdu { font-family: "Noto Nastaliq Urdu", "Segoe UI", serif; line-height: 2; }
+    @media (min-width: 560px) {
+      .connect-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .form-fields { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 780px) {
+      .page { margin-top: 42px; margin-bottom: 42px; }
+      .connect-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .service-card { min-height: 185px; }
+    }
+    @media (max-width: 390px) {
+      .page { width: min(100% - 18px, 900px); margin: 9px auto; }
+      .card { padding: 17px 13px; border-radius: 23px; }
+      .location-label { font-size: 9px; letter-spacing: .1em; }
+      .top-actions { gap: 5px; }
+      .button { padding-right: 10px; padding-left: 10px; }
+      .phone-box { align-items: flex-start; flex-direction: column; }
+      .phone-actions { align-self: stretch; }
+      .phone-actions .button { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
-  <div class="w-full max-w-4xl mx-auto px-3 py-4 sm:px-6 sm:py-8">
-    <main class="bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-100 px-4 py-6 sm:px-8 sm:py-9 md:px-10">
-
-      <!-- Top Utility Bar -->
-      <header class="flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-[#232c86]"></span>
-          <span id="lblLocationTop" class="text-[11px] font-extrabold tracking-[0.16em] uppercase text-slate-500">
-            SARGODHA • PAKISTAN
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            id="langToggleBtn"
-            type="button"
-            onclick="toggleLanguage()"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 active:scale-[0.99] transition cursor-pointer"
-          >
-            اردو
-          </button>
-
-          <button
-            id="aiOpenBtn"
-            type="button"
-            onclick="openModal('chatmodal')"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 active:scale-[0.99] transition cursor-pointer"
-          >
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="lblAiBtn">AI Assistant</span>
-          </button>
+<body>
+  <main class="page">
+    <article class="card">
+      <header class="topbar">
+        <div class="location-label"><span class="location-dot" aria-hidden="true"></span><span id="topLocation">SARGODHA • PAKISTAN</span></div>
+        <div class="top-actions">
+          <button class="button" id="languageButton" type="button" aria-label="Switch language">اردو</button>
+          <button class="button button-assistant" id="openAssistant" type="button"><span aria-hidden="true">✦</span><span data-i18n="assistant">AI Assistant</span></button>
         </div>
       </header>
 
-      <!-- Hero Circular HOPE Emblem -->
-      <section class="flex justify-center mt-6 mb-5" aria-label="HOPE Emblem">
+      <section class="hero" aria-label="HOPE Speech, Hearing and Autism Care Center">
         <div class="emblem-frame">
-          <svg id="heroHopeSvg" viewBox="0 0 280 280" class="w-full h-full rounded-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HOPE Speech - Hearing & Autism Care Center Sargodha">
+          <svg viewBox="0 0 280 280" role="img" aria-labelledby="logo-title logo-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="logo-title">HOPE Speech - Hearing &amp; Autism Care Center</title>
+            <desc id="logo-desc">HOPE Care Center, Sargodha</desc>
             <defs>
-              <path id="heroTopArc" d="M 26,140 A 114,114 0 1,1 254,140" />
-              <path id="heroBottomArc" d="M 38,140 A 102,102 0 0,0 242,140" />
+              <path id="ring-top" d="M 30 140 A 110 110 0 1 1 250 140"/>
+              <path id="ring-bottom" d="M 40 140 A 100 100 0 0 0 240 140"/>
             </defs>
-
-            <circle cx="140" cy="140" r="137" fill="#ffffff" stroke="#232c86" stroke-width="5" />
-            <circle cx="140" cy="140" r="119" fill="none" stroke="#dc2626" stroke-width="4.5" />
-            <circle cx="140" cy="140" r="114.5" fill="#232c86" />
-
-            <text fill="#232c86" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700" letter-spacing="0.15">
-              <textPath href="#heroTopArc" startOffset="50%" text-anchor="middle">
-                ★ Hope Speech - Hearing &amp; Autism Care Center ★
-              </textPath>
-            </text>
-
-            <text fill="#232c86" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" letter-spacing="1">
-              <textPath href="#heroBottomArc" startOffset="50%" text-anchor="middle">
-                Sargodha
-              </textPath>
-            </text>
-
-            <g fill="#ffffff">
-              <rect x="96" y="88" width="24" height="29" rx="1" />
-              <rect x="124" y="64" width="32" height="53" rx="1" />
-              <rect x="160" y="92" width="24" height="25" rx="1" />
-              <polygon points="74,120 206,120 140,115" />
+            <circle cx="140" cy="140" r="136" fill="#fff" stroke="#173d62" stroke-width="5"/>
+            <circle cx="140" cy="140" r="119" fill="#fff" stroke="#68c2e8" stroke-width="2"/>
+            <text fill="#173d62" font-size="11.5" font-weight="700" letter-spacing=".15" font-family="Georgia,serif"><textPath href="#ring-top" startOffset="50%" text-anchor="middle">✦ Hope Speech - Hearing &amp; Autism Care Center ✦</textPath></text>
+            <text fill="#173d62" font-size="15" font-weight="700" letter-spacing="1" font-family="Georgia,serif"><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">Sargodha</textPath></text>
+            <circle cx="140" cy="140" r="94" fill="#173d62"/>
+            <g fill="#fff">
+              <path d="M76 118 140 85l64 33v5H76z"/>
+              <rect x="87" y="120" width="33" height="28" rx="2"/><rect x="124" y="94" width="32" height="54" rx="2"/>
+              <rect x="160" y="116" width="33" height="32" rx="2"/>
+              <rect x="98" y="135" width="9" height="13" fill="#173d62"/><rect x="135" y="133" width="10" height="15" fill="#173d62"/><rect x="171" y="135" width="10" height="13" fill="#173d62"/>
             </g>
-            <g fill="#0ea5e9">
-              <rect x="102" y="94" width="5" height="5" />
-              <rect x="110" y="94" width="5" height="5" />
-              <rect x="102" y="103" width="5" height="5" />
-              <rect x="110" y="103" width="5" height="5" />
-              <rect x="132" y="72" width="6" height="6" />
-              <rect x="142" y="72" width="6" height="6" />
-              <rect x="132" y="83" width="6" height="6" />
-              <rect x="142" y="83" width="6" height="6" />
-              <rect x="132" y="94" width="6" height="6" />
-              <rect x="142" y="94" width="6" height="6" />
-              <rect x="166" y="98" width="5" height="5" />
-              <rect x="174" y="98" width="5" height="5" />
-              <rect x="166" y="106" width="5" height="5" />
-              <rect x="174" y="106" width="5" height="5" />
+            <g fill="#80d5f4">
+              <rect x="92" y="124" width="6" height="6"/><rect x="103" y="124" width="6" height="6"/><rect x="92" y="134" width="6" height="6"/><rect x="103" y="134" width="6" height="6"/>
+              <rect x="130" y="102" width="7" height="7"/><rect x="143" y="102" width="7" height="7"/><rect x="130" y="114" width="7" height="7"/><rect x="143" y="114" width="7" height="7"/>
+              <rect x="130" y="126" width="7" height="7"/><rect x="143" y="126" width="7" height="7"/>
+              <rect x="166" y="122" width="6" height="6"/><rect x="178" y="122" width="6" height="6"/><rect x="166" y="132" width="6" height="6"/><rect x="178" y="132" width="6" height="6"/>
             </g>
-
-            <text x="80" y="159" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" text-anchor="middle">H</text>
-            <g transform="translate(140, 145)">
-              <circle r="24" fill="#232c86" stroke="#facc15" stroke-width="4.5" />
-              <line x1="0" y1="-23" x2="0" y2="0" stroke="#facc15" stroke-width="2.5" />
-              <line x1="0" y1="0" x2="20" y2="11.5" stroke="#facc15" stroke-width="2.5" />
-              <line x1="0" y1="0" x2="-20" y2="11.5" stroke="#facc15" stroke-width="2.5" />
-              <path d="M-11,-7 C-11,-12 -6,-12 -6,-7 C-6,-4 -9,-4 -9,-1" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
-              <circle cx="8" cy="-7" r="4" fill="none" stroke="#ffffff" stroke-width="1.3" />
-              <path d="M6,-8 Q8,-10 10,-8 M6,-6 Q8,-4 10,-6" fill="none" stroke="#ffffff" stroke-width="1" />
-              <circle cx="-1" cy="11" r="3" fill="none" stroke="#ffffff" stroke-width="1.2" />
-              <path d="M4,9 Q6,11 4,13" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
+            <text x="89" y="180" fill="#fff" font-family="Arial,sans-serif" font-size="37" font-weight="900" text-anchor="middle">H</text>
+            <text x="192" y="180" fill="#fff" font-family="Arial,sans-serif" font-size="37" font-weight="900" text-anchor="middle">PE</text>
+            <g transform="translate(140 165)">
+              <circle r="23" fill="#173d62" stroke="#ffd64d" stroke-width="4"/>
+              <path d="M0-20V0M0 0 17 10M0 0-17 10" fill="none" stroke="#ffd64d" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M-10-7c0-5 5-5 5 0s-4 3-4 7m17-8c-3-4-8-2-7 2 1 3 6 2 8 5m-11 5c-4 0-5 5-1 7 3 2 7-1 5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
             </g>
-            <text x="200" y="159" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" text-anchor="middle">PE</text>
-
-            <text x="140" y="185" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="11.2" font-weight="800" text-anchor="middle" letter-spacing="0.4">
-              SPEECH-HEARING &amp; AUTISM
-            </text>
-            <text x="140" y="200" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
-              Care Center
-            </text>
+            <text x="140" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="10.4" font-weight="800" text-anchor="middle" letter-spacing=".3">SPEECH-HEARING &amp; AUTISM</text>
+            <text x="140" y="221" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">Care Center</text>
           </svg>
         </div>
+        <h1 id="brandTitle">HOPE CENTER</h1>
+        <p class="subtitle" id="brandSubtitle">SPEECH • HEARING • AUTISM CARE</p>
+        <div class="tagline" id="brandTagline">Compassionate Care. Brighter Possibilities.</div>
+        <p class="intro" id="brandIntro">Supporting communication, learning and independence through personalized therapy, family guidance and a caring environment.</p>
       </section>
 
-      <!-- Brand Title, Tagline & Caring Intro -->
-      <section class="text-center max-w-xl mx-auto">
-        <h1 id="lblTitle" class="text-2xl sm:text-3xl font-extrabold tracking-widest text-slate-900">
-          HOPE CENTER
-        </h1>
-        <p id="lblSubtitle" class="mt-1 text-xs font-bold tracking-[0.18em] uppercase text-slate-500">
-          SPEECH • HEARING • AUTISM CARE
-        </p>
-
-        <div id="lblTagline" class="inline-block mt-4 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold">
-          Compassionate Care. Brighter Possibilities.
-        </div>
-
-        <p id="lblIntro" class="mt-3 text-sm text-slate-600 leading-relaxed">
-          Supporting communication, learning and independence through personalized therapy, family guidance and a caring environment.
-        </p>
-      </section>
-
-      <!-- Contact & Social Cards -->
-      <section aria-labelledby="lblConnectTitle" class="mt-8">
-        <h2 id="lblConnectTitle" class="mb-4 text-center text-xs font-extrabold tracking-[0.2em] uppercase text-slate-500">
-          Connect With Hope
-        </h2>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          <!-- Website with clean unclipped mini HOPE emblem -->
-          <a href="https://hopeslt.com/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-md transition">
-            <span class="w-11 h-11 rounded-full overflow-hidden border border-slate-200 mb-2 bg-white flex items-center justify-center shrink-0 p-0.5">
-              <img id="websiteEmblemImg" alt="HOPE Emblem" class="w-full h-full object-contain rounded-full" />
-            </span>
-            <span class="text-sm font-bold text-slate-900">Website</span>
-            <span class="text-[11px] text-slate-500">hopeslt.com</span>
+      <section class="section" aria-labelledby="connectHeading">
+        <h2 class="section-heading" id="connectHeading" data-i18n="connect">CONNECT WITH HOPE</h2>
+        <div class="connect-grid">
+          <a class="connect-card" href="https://hopeslt.com/" target="_blank" rel="noopener noreferrer" aria-label="Website hopeslt.com">
+            <svg class="web-badge" viewBox="0 0 64 64" role="img" aria-label="HOPE emblem">
+              <circle cx="32" cy="32" r="30" fill="#fff" stroke="#173d62" stroke-width="3"/>
+              <circle cx="32" cy="32" r="24" fill="#173d62"/>
+              <path d="m17 27 15-9 15 9v2H17z" fill="#fff"/><path d="M20 29h8v8h-8zm10-9h5v17h-5zm7 9h7v8h-7z" fill="#fff"/>
+              <text x="32" y="49" text-anchor="middle" fill="#ffd64d" font-size="8" font-weight="900" font-family="Arial">HOPE</text>
+            </svg>
+            <span class="social-name" data-i18n="website">Website</span><span class="social-detail">hopeslt.com</span>
           </a>
-
-          <a href="https://wa.me/923006105139" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition">
-            <span class="w-11 h-11 rounded-full bg-emerald-50 flex items-center justify-center mb-2 ring-1 ring-emerald-200">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.316-9.75 9.64 0 1.7.45 3.36 1.3 4.82L2.27 21.75l5.18-1.34a9.81 9.81 0 0 0 4.55 1.13c5.385 0 9.75-4.316 9.75-9.64 0-5.324-4.365-9.65-9.75-9.65Zm5.35 13.71c-.22.62-1.29 1.18-1.78 1.25-.48.07-1.08.1-1.75-.11-.4-.13-.92-.3-1.59-.59-2.8-1.2-4.63-3.98-4.77-4.17-.14-.19-1.14-1.5-1.14-2.86 0-1.36.72-2.03.97-2.31.26-.28.56-.35.75-.35h.54c.17 0 .41-.06.64.49.24.57.81 1.96.88 2.1.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.3-.12.59.17.29.74 1.21 1.59 1.96 1.09.96 2.01 1.26 2.3 1.4.29.14.46.12.63-.07.17-.19.73-.84.92-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.7-.15 1.32Z" fill="#22C55E" />
-              </svg>
-            </span>
-            <span class="text-sm font-bold text-slate-900">WhatsApp</span>
-            <span class="text-[11px] text-slate-500">Chat Directly</span>
+          <a class="connect-card" href="https://wa.me/923006105139" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="color:#15834f;background:#eaf8ef" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8c.5 3 2.5 5 5.5 6l1-1.2-2-1-1 1c-1.3-.5-2.3-1.5-2.8-2.8l1-1-1-2Z" fill="currentColor"/></svg></span>
+            <span class="social-name">WhatsApp</span><span class="social-detail" data-i18n="chatDirectly">Chat Directly</span>
           </a>
-
-          <button type="button" onclick="openTikTokModal()" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 hover:shadow-md transition cursor-pointer">
-            <span class="w-11 h-11 rounded-full bg-slate-900 flex items-center justify-center mb-2">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M16.6 3c.42 1.72 1.45 2.86 3.16 3.16v2.76a6.12 6.12 0 0 1-3.14-.88v6.28c0 3.38-2.74 5.9-6.12 5.9-3.38 0-6.1-2.54-6.1-5.92 0-3.25 2.52-5.85 5.74-5.92v2.83a3.12 3.12 0 0 0-2.92 3.12c0 1.74 1.36 3.14 3.09 3.14 1.8 0 3.24-1.36 3.24-3.18V3h3.05Z" fill="#ffffff" />
-              </svg>
-            </span>
-            <span class="text-sm font-bold text-slate-900">TikTok</span>
-            <span class="text-[11px] text-slate-500">@hope.speech.autism</span>
+          <button class="connect-card" id="openTiktok" type="button">
+            <span class="social-icon" style="color:#fff;background:#15191e" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.7 3h3c.3 1.8 1.3 2.9 3.3 3.3v3a8.8 8.8 0 0 1-3.3-1v6.3a6.2 6.2 0 1 1-6.2-6.2v3.2a3 3 0 1 0 3.2 3V3Z"/></svg></span>
+            <span class="social-name">TikTok</span><span class="social-detail">@hope.speech.autism</span>
           </button>
-
-          <a href="https://www.facebook.com/search/top?q=hope%20speech%20%26%20autism%20care%20center" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-md transition">
-            <span class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center mb-2 ring-1 ring-blue-200">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" fill="#1877F2" />
-                <path d="M13.45 19.2v-6.45h2.17l.33-2.52h-2.5V8.62c0-.73.2-1.23 1.25-1.23h1.34V5.13c-.23-.03-1.02-.1-1.95-.1-1.93 0-3.25 1.17-3.25 3.33v1.87H8.65v2.52h2.18v6.45h2.62Z" fill="#ffffff" />
-              </svg>
-            </span>
-            <span class="text-sm font-bold text-slate-900">Facebook</span>
-            <span class="text-[11px] text-slate-500">Official Page</span>
+          <a class="connect-card" href="https://www.facebook.com/search/top?q=hope%20speech%20%26%20autism%20care%20center" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="color:#1877f2;background:#edf4ff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8z"/></svg></span>
+            <span class="social-name">Facebook</span><span class="social-detail" data-i18n="officialPage">Official Page</span>
           </a>
-
-          <a href="https://www.instagram.com/hopesltautism/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-pink-300 hover:shadow-md transition">
-            <span class="w-11 h-11 rounded-full bg-pink-50 flex items-center justify-center mb-2 ring-1 ring-pink-200">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="igGrad" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#F58529" />
-                    <stop offset="50%" stop-color="#DD2A7B" />
-                    <stop offset="100%" stop-color="#8134AF" />
-                  </linearGradient>
-                </defs>
-                <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igGrad)" stroke-width="2.2" />
-                <circle cx="12" cy="12" r="4" stroke="url(#igGrad)" stroke-width="2.2" />
-                <circle cx="17.3" cy="6.7" r="1.25" fill="url(#igGrad)" />
-              </svg>
-            </span>
-            <span class="text-sm font-bold text-slate-900">Instagram</span>
-            <span class="text-[11px] text-slate-500">@hopesltautism</span>
+          <a class="connect-card" href="https://www.instagram.com/hopesltautism/" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="color:#c13584;background:#fff0f7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span>
+            <span class="social-name">Instagram</span><span class="social-detail">@hopesltautism</span>
           </a>
-
-          <a href="https://www.youtube.com/results?search_query=Hope+Speech+Autism+Care+Center+Sargodha" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-red-300 hover:shadow-md transition">
-            <span class="w-11 h-11 rounded-full bg-red-50 flex items-center justify-center mb-2 ring-1 ring-red-200">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#FF0000" />
-                <polygon points="10,9 15.5,12 10,15" fill="#ffffff" />
-              </svg>
-            </span>
-            <span class="text-sm font-bold text-slate-900">YouTube</span>
-            <span class="text-[11px] text-slate-500">Videos &amp; Updates</span>
+          <a class="connect-card" href="https://www.youtube.com/results?search_query=Hope+Speech+Autism+Care+Center+Sargodha" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="color:#e62117;background:#fff0ef" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7a3 3 0 0 0-2-2c-1.7-.5-9-.5-9-.5s-7.3 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 .5 12 31 31 0 0 0 1 17a3 3 0 0 0 2 2c1.7.5 9 .5 9 .5s7.3 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5ZM9.5 15.5v-7l6 3.5z"/></svg></span>
+            <span class="social-name">YouTube</span><span class="social-detail" data-i18n="videosUpdates">Videos &amp; Updates</span>
           </a>
-
-          <a href="https://www.google.com/maps/search/?api=1&query=Hope+Speech+Hearing+Autism+Care+Center+Annaxy+H-80+Jail+Road+Sargodha" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-rose-300 hover:shadow-md transition">
-            <span class="w-11 h-11 rounded-full bg-rose-50 flex items-center justify-center mb-2 ring-1 ring-rose-200">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 2.25C8.55 2.25 5.75 5.05 5.75 8.5c0 4.65 6.25 13.25 6.25 13.25s6.25-8.6 6.25-13.25c0-3.45-2.8-6.25-6.25-6.25Z" fill="#EF4444" />
-                <circle cx="12" cy="8.5" r="2.4" fill="#ffffff" />
-              </svg>
-            </span>
-            <span class="text-sm font-bold text-slate-900">Location</span>
-            <span class="text-[11px] text-slate-500">Jail Road, Sargodha</span>
+          <a class="connect-card" href="https://www.google.com/maps/search/?api=1&amp;query=Hope+Speech+Hearing+Autism+Care+Center+Annaxy%2FH-80+Jail+Road+Sargodha" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon" style="color:#d74949;background:#fff1f0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z" fill="currentColor"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></svg></span>
+            <span class="social-name" data-i18n="location">Location</span><span class="social-detail" data-i18n="locationShort">Jail Road, Sargodha</span>
           </a>
         </div>
-
-        <!-- CALL NUMBER Card -->
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2Z" fill="currentColor" />
-              </svg>
-            </span>
-            <div>
-              <div id="lblCallLabel" class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">CALL NUMBER</div>
-              <a href="tel:03006105139" class="text-base font-extrabold text-slate-900 hover:text-indigo-700 select-all">
-                0300 6105139
-              </a>
-            </div>
+        <div class="phone-box">
+          <div class="phone-info">
+            <span class="phone-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.6a1 1 0 0 1-.2 1z"/></svg></span>
+            <div><div class="phone-caption" data-i18n="callNumber">CALL NUMBER</div><a class="phone-number" href="tel:03006105139">0300 6105139</a></div>
           </div>
-          <div class="flex items-center gap-2">
-            <a href="tel:03006105139" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
-              Call
-            </a>
-            <button type="button" onclick="copyNumber()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition cursor-pointer">
-              Copy
-            </button>
-          </div>
+          <div class="phone-actions"><a class="button button-call" href="tel:03006105139" data-i18n="call">Call</a><button class="button button-copy" id="copyNumber" type="button" data-i18n="copy">Copy</button></div>
         </div>
       </section>
 
-      <!-- OUR THERAPY & SUPPORT -->
-      <section aria-labelledby="lblServicesTitle" class="mt-8">
-        <h2 id="lblServicesTitle" class="mb-4 text-center text-xs font-extrabold tracking-[0.2em] uppercase text-slate-500">
-          OUR THERAPY &amp; SUPPORT
-        </h2>
-        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <section class="section" aria-labelledby="servicesHeading">
+        <h2 class="section-heading" id="servicesHeading" data-i18n="servicesHeading">OUR THERAPY &amp; SUPPORT</h2>
+        <div class="services-grid" id="servicesGrid"></div>
       </section>
 
-      <!-- SHARE CARD & QR CODE Actions -->
-      <section class="grid grid-cols-2 gap-3 mt-7">
-        <button type="button" onclick="shareOnWhatsApp()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer">
-          <span>↗</span>
-          <span id="lblShareBtn">SHARE CARD</span>
-        </button>
-
-        <button type="button" onclick="openQrModal()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer">
-          <span>▣</span>
-          <span id="lblQrBtn">QR CODE</span>
-        </button>
+      <section class="bottom-actions" aria-label="Share and QR code">
+        <button class="button button-share" id="shareCard" type="button"><span aria-hidden="true">↗</span><span data-i18n="share">SHARE CARD</span></button>
+        <button class="button button-qr" id="openQr" type="button"><span aria-hidden="true">▦</span><span data-i18n="qrCode">QR CODE</span></button>
       </section>
-
-      <!-- Footer -->
-      <footer class="mt-8 pt-5 border-t border-slate-100 text-center text-xs text-slate-500 space-y-1">
-        <p class="font-semibold text-slate-700">Annaxy/H-80, Jail Road, Sargodha • hopeslt.com</p>
-        <p id="lblFooterNote">HOPE | Speech, Hearing &amp; Autism Care Center — Sargodha</p>
+      <footer>
+        <p class="footer-address">Annaxy/H-80, Jail Road, Sargodha • hopeslt.com</p>
+        <p data-i18n="footer">HOPE | Speech, Hearing &amp; Autism Care Center — Sargodha</p>
       </footer>
-    </main>
-  </div>
+    </article>
+  </main>
 
-  <!-- Toast Notification -->
-  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg"></div>
-
-  <!-- TikTok Profile & Videos Modal -->
-  <div id="tiktokModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)closeModal('tiktokModal')">
-    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 gap-2">
-            <section class="grid grid-cols-2 gap-3 mt-7">
-        <button type="button" onclick="shareOnWhatsApp()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer">
-          <span>↗</span>
-          <span id="lblShareBtn">SHARE CARD</span>
-        </button>
-
-        <button type="button" onclick="openQrModal()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer">
-          <span>▣</span>
-          <span id="lblQrBtn">QR CODE</span>
-        </button>
-      </section>
-
-      <!-- Footer -->
-      <footer class="mt-8 pt-5 border-t border-slate-100 text-center text-xs text-slate-500 space-y-1">
-        <p class="font-semibold text-slate-700">Annaxy/H-80, Jail Road, Sargodha • hopeslt.com</p>
-        <p id="lblFooterNote">HOPE | Speech, Hearing &amp; Autism Care Center — Sargodha</p>
-      </footer>
-    </main>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg"></div>
-
-  <!-- TikTok Profile & Videos Modal -->
-  <div id="tiktokModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)closeModal('tiktokModal')">
-    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 gap-2">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">@hope.speech.autism</h3>
-          <p class="text-xs text-slate-500">Hope Speech &amp; Autism Sargodha — TikTok Showcase</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <a href="https://www.tiktok.com/@hope.speech.autism" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
-            Open TikTok Profile
-          </a>
-          <button type="button" onclick="closeModal('tiktokModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
-        </div>
-      </div>
-
-      <div class="p-5 overflow-y-auto space-y-5">
-        <form onsubmit="addTikTokVideo(event)" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Add / Save Video Link</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="ttTitleInput" type="text" required placeholder="Video title (e.g., Speech Activity)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <input id="ttUrlInput" type="url" required placeholder="https://www.tiktok.com/@hope.speech.autism/video/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+  <div class="modal" id="tiktokModal" role="dialog" aria-modal="true" aria-labelledby="tiktokTitle">
+    <section class="dialog">
+      <header class="dialog-header">
+        <div><h2 class="dialog-title" id="tiktokTitle">@hope.speech.autism</h2><p class="dialog-subtitle" data-i18n="tiktokIntro">HOPE Sargodha — TikTok videos</p></div>
+        <button class="icon-button" type="button" data-close aria-label="Close">×</button>
+      </header>
+      <div class="dialog-body">
+        <p style="margin:0 0 14px"><a class="profile-link" href="https://www.tiktok.com/@hope.speech.autism" target="_blank" rel="noopener noreferrer" data-i18n="openProfile">Open TikTok Profile ↗</a></p>
+        <form class="video-form" id="videoForm">
+          <label class="form-label" for="videoTitle" data-i18n="saveVideoHeading">Add / save a video link</label>
+          <div class="form-fields">
+            <input class="input" id="videoTitle" type="text" required maxlength="100" placeholder="Video title">
+            <input class="input" id="videoUrl" type="url" required placeholder="https://www.tiktok.com/..." aria-label="Video URL">
           </div>
-          <div class="flex justify-end">
-            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-700 text-white text-xs font-bold hover:bg-indigo-800 transition cursor-pointer">
-              Save Video
-            </button>
-          </div>
+          <div style="display:flex;justify-content:flex-end"><button class="button button-call" type="submit" data-i18n="saveVideo">Save Video</button></div>
         </form>
-
-        <div id="tiktokVideoList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="video-list" id="videoList" aria-live="polite"></div>
       </div>
-    </div>
+    </section>
   </div>
 
-  <!-- QR Code Modal -->
-  <div id="qrModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-4" onclick="if(event.target===this)closeModal('qrModal')">
-    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 p-6 text-center space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Digital Card QR</h3>
-        <button type="button" onclick="closeModal('qrModal')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
+  <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrHeading">
+    <section class="dialog qr-dialog">
+      <header class="dialog-header"><h2 class="dialog-title" id="qrHeading" data-i18n="qrTitle">Digital Card QR</h2><button class="icon-button" type="button" data-close aria-label="Close">×</button></header>
+      <div class="dialog-body">
+        <div class="qr-wrap"><canvas id="qrCanvas" width="256" height="256" aria-label="QR code for this digital card"></canvas></div>
+        <p class="qr-url" id="qrUrl"></p>
+        <div class="qr-actions"><button class="button" id="copyLink" type="button" data-i18n="copyLink">Copy Link</button><button class="button button-qr" id="downloadQr" type="button" data-i18n="downloadQr">Download QR</button></div>
       </div>
-
-      <div class="flex justify-center">
-        <canvas id="qrCanvas" width="236" height="236" class="rounded-2xl border border-slate-200 bg-white p-2"></canvas>
-      </div>
-
-      <p id="qrUrlText" class="text-[11px] text-slate-500 break-all select-all bg-slate-50 rounded-xl px-3 py-2 border border-slate-200"></p>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="copyCardLink()" class="py-2.5 px-3 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold hover:bg-slate-50 transition cursor-pointer">
-          Copy Link
-        </button>
-        <button type="button" onclick="downloadQrImage()" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition cursor-pointer">
-          Download QR
-        </button>
-      </div>
-    </div>
+    </section>
   </div>
 
-  <!-- AI Assistant Modal -->
-  <div id="chatmodal" class="fixed inset-0 z-40 hidden bg-slate-950/60 items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)closeModal('chatmodal')">
-    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 h-[82vh] max-h-[680px] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-emerald-50/60">
-        <div>
-          <h3 class="text-base font-extrabold text-slate-900">HOPE AI Assistant</h3>
-          <p class="text-xs text-slate-600">Ask about therapy services, location, or contact (0300 6105139)</p>
-        </div>
-        <button type="button" onclick="closeModal('chatmodal')" class="w-8 h-8 rounded-full bg-white text-slate-700 font-bold border border-slate-200 hover:bg-slate-100 cursor-pointer">✕</button>
+  <div class="modal" id="chatModal" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <section class="dialog chat-dialog">
+      <header class="dialog-header">
+        <div><h2 class="dialog-title" id="chatTitle" data-i18n="assistantTitle">HOPE AI Assistant</h2><p class="dialog-subtitle" data-i18n="assistantSubtitle">Ask about services, location, or contact (0300 6105139)</p></div>
+        <button class="icon-button" type="button" data-close aria-label="Close">×</button>
+      </header>
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+      <div class="chat-compose">
+        <div class="suggestions" id="suggestions" aria-label="Service suggestions"></div>
+        <form class="chat-form" id="chatForm"><input class="input" id="chatInput" type="text" autocomplete="off" placeholder="Ask about speech, autism, hearing..." aria-label="Ask HOPE Assistant"><button class="button button-qr" type="submit" data-i18n="send">Send</button></form>
       </div>
-
-      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
-        <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 shadow-sm">
-          Assalam-o-Alaikum! Welcome to <strong>HOPE | Speech, Hearing &amp; Autism Care Center</strong> (Sargodha). Tap or type a service below to learn how we support children and families.
-        </div>
-      </div>
-
-      <div id="serviceSuggestionsBar" class="hidden px-3 pt-2 pb-1.5 border-t border-slate-100 bg-white">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="suggestionChips"></div>
-      </div>
-
-      <form onsubmit="sendAiMessage(event)" class="p-3 border-t border-slate-200 bg-white flex items-center gap-2">
-        <input id="aiInput" type="text" autocomplete="off" onfocus="showSuggestions()" oninput="showSuggestions()" placeholder="Ask about speech, autism, hearing, timing..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition cursor-pointer">
-          Send
-        </button>
-      </form>
-    </div>
+    </section>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-    const PHONE_DISPLAY = "0300 6105139";
-    const PHONE_RAW = "03006105139";
-    const TIKTOK_PROFILE_URL = "https://www.tiktok.com/@hope.speech.autism";
-    const STORAGE_KEY_VIDEOS = "hope_tiktok_videos_v1";
+    (() => {
+      "use strict";
+      const PHONE_DISPLAY = "0300 6105139";
+      const PHONE_RAW = "03006105139";
+      const TIKTOK_URL = "https://www.tiktok.com/@hope.speech.autism";
+      const VIDEO_STORAGE_KEY = "hope_tiktok_videos_v1";
+      const services = [
+        { icon: "speech", en: "Speech & Language Therapy", ur: "اسپیچ اور لینگویج تھراپی", enDesc: "Build clearer speech, understanding, vocabulary and everyday communication.", urDesc: "واضح بول چال، سمجھ، الفاظ اور روزمرہ رابطے کی مہارتیں۔", info: "supports speech clarity, understanding, vocabulary, fluency, and everyday communication.", urInfo: "واضح بول چال، سمجھ، الفاظ، روانی اور روزمرہ رابطے کی مہارتوں میں مدد دیتی ہے۔" },
+        { icon: "hearing", en: "Hearing Assessment & Rehabilitation", ur: "سماعت کا معائنہ اور بحالی", enDesc: "Hearing checks, listening support and rehabilitation for sound access.", urDesc: "سماعت کی جانچ، سننے میں مدد اور بحالی۔", info: "offers hearing assessment, listening support, rehabilitation, and guidance for families.", urInfo: "سماعت کی جانچ، سننے میں مدد، بحالی اور خاندانوں کی رہنمائی فراہم کرتی ہے۔" },
+        { icon: "autism", en: "Autism & ABA Support", ur: "آٹزم اور اے بی اے سپورٹ", enDesc: "Individualized, positive support for communication, play and daily routines.", urDesc: "رابطے، کھیل اور روزمرہ معمولات کے لیے انفرادی مثبت مدد۔", info: "offers individualized, positive support for communication, play, learning, and daily routines.", urInfo: "رابطے، کھیل، سیکھنے اور روزمرہ معمولات کے لیے مثبت اور انفرادی مدد فراہم کرتی ہے۔" },
+        { icon: "occupational", en: "Occupational Therapy", ur: "آکوپیشنل تھراپی", enDesc: "Sensory processing, coordination and greater independence in daily activities.", urDesc: "حسی مہارت، ہم آہنگی اور روزمرہ کاموں میں خود مختاری۔", info: "focuses on sensory processing, coordination, fine motor skills, and daily independence.", urInfo: "حسی مہارت، ہم آہنگی، ہاتھوں کی مہارت اور روزمرہ خود مختاری پر توجہ دیتی ہے۔" },
+        { icon: "education", en: "Special Education & IEPs", ur: "خصوصی تعلیم اور انفرادی منصوبے", enDesc: "Personalized learning goals and plans shaped around each learner.", urDesc: "ہر بچے کے مطابق انفرادی تعلیمی اہداف اور منصوبے۔", info: "provides individualized learning goals and education plans based on each learner's strengths.", urInfo: "ہر بچے کی صلاحیتوں کے مطابق انفرادی تعلیمی اہداف اور منصوبے فراہم کرتی ہے۔" },
+        { icon: "physical", en: "Physiotherapy & Rehabilitation", ur: "فزیوتھراپی اور بحالی", enDesc: "Support for posture, balance, strength and comfortable movement.", urDesc: "جسمانی توازن، طاقت اور آرام دہ حرکت میں مدد۔", info: "supports posture, balance, strength, mobility, and comfortable movement.", urInfo: "جسمانی وضع، توازن، طاقت اور آرام دہ حرکت میں مدد دیتی ہے۔" },
+        { icon: "early", en: "Early Intervention", ur: "ابتدائی مداخلت", enDesc: "Early developmental support to help children build strong foundations.", urDesc: "بچوں کی مضبوط نشوونما کے لیے ابتدائی مدد۔", info: "provides timely developmental support for young children who may benefit from extra help.", urInfo: "چھوٹے بچوں کو بروقت نشوونما کی مدد فراہم کرتی ہے۔" },
+        { icon: "parent", en: "Parent Guidance & Training", ur: "والدین کی رہنمائی اور تربیت", enDesc: "Practical family strategies to support progress at home every day.", urDesc: "روزانہ گھر پر بہتری کے لیے خاندانوں کو عملی رہنمائی۔", info: "shares practical home strategies so families can reinforce a child's progress every day.", urInfo: "بچوں کی روزانہ بہتری کے لیے والدین کو گھر پر اپنانے کی عملی حکمت عملیاں فراہم کرتی ہے۔" }
+      ];
+      const words = {
+        en: {
+          assistant: "AI Assistant", connect: "CONNECT WITH HOPE", website: "Website", chatDirectly: "Chat Directly", officialPage: "Official Page", videosUpdates: "Videos & Updates", location: "Location", locationShort: "Jail Road, Sargodha",
+          callNumber: "CALL NUMBER", call: "Call", copy: "Copy", servicesHeading: "OUR THERAPY & SUPPORT", share: "SHARE CARD", qrCode: "QR CODE", footer: "HOPE | Speech, Hearing & Autism Care Center — Sargodha",
+          assistantTitle: "HOPE AI Assistant", assistantSubtitle: "Ask about services, location, or contact (0300 6105139)", send: "Send", askAi: "Ask about this service →",
+          greeting: "Assalam-o-Alaikum! Welcome to HOPE | Speech, Hearing & Autism Care Center in Sargodha. Ask me about our services, location or contact details.",
+          tiktokIntro: "HOPE Sargodha — TikTok videos", openProfile: "Open TikTok Profile ↗", saveVideoHeading: "Add / save a video link", saveVideo: "Save Video", videoTitle: "Video title",
+          qrTitle: "Digital Card QR", copyLink: "Copy Link", downloadQr: "Download QR", noVideos: "No saved videos yet. Add a video link above.", watch: "Watch", delete: "Delete",
+          copied: "Copied to clipboard", copiedNumber: "Copied: 0300 6105139", copyError: "Could not copy automatically. Please copy the number manually.", saved: "Video saved", deleted: "Video deleted",
+          invalidVideo: "Enter a valid http or https video link.", storageError: "Could not save videos in this browser.", qrError: "Could not generate the QR code. Check the card link and try again.",
+          serviceResponse: (title, info) => `${title} ${info} For an assessment or more details, please call ${PHONE_DISPLAY}.`,
+          locationAnswer: "HOPE is at Annaxy/H-80, Jail Road, Sargodha, Pakistan. Open the Location card for directions.",
+          contactAnswer: `Call or WhatsApp HOPE at ${PHONE_DISPLAY}.`,
+          generalAnswer: `I can help with HOPE's therapy and support services, location, and contact details. Please call ${PHONE_DISPLAY} for appointments or information.`,
+          noMatch: `I can help with therapy services, location, or contact. Call ${PHONE_DISPLAY} for more information.`
+        },
+        ur: {
+          assistant: "اے آئی اسسٹنٹ", connect: "ہوپ سے رابطہ کریں", website: "ویب سائٹ", chatDirectly: "براہ راست رابطہ", officialPage: "آفیشل پیج", videosUpdates: "ویڈیوز اور اپ ڈیٹس", location: "مقام", locationShort: "جیل روڈ، سرگودھا",
+          callNumber: "فون نمبر", call: "کال", copy: "کاپی", servicesHeading: "ہماری تھراپی اور معاونت", share: "کارڈ شیئر کریں", qrCode: "کیو آر کوڈ", footer: "ہوپ | اسپیچ، ہیئرنگ اینڈ آٹزم کیئر سینٹر — سرگودھا",
+          assistantTitle: "ہوپ اے آئی اسسٹنٹ", assistantSubtitle: "خدمات، مقام یا رابطے کے بارے میں پوچھیں (0300 6105139)", send: "بھیجیں", askAi: "اس خدمت کے بارے میں پوچھیں ←",
+          greeting: "السلام علیکم! سرگودھا کے ہوپ اسپیچ، ہیئرنگ اینڈ آٹزم کیئر سینٹر میں خوش آمدید۔ ہماری خدمات، مقام یا رابطے کے بارے میں پوچھیں۔",
+          tiktokIntro: "ہوپ سرگودھا — ٹک ٹاک ویڈیوز", openProfile: "ٹک ٹاک پروفائل کھولیں ↗", saveVideoHeading: "ویڈیو لنک شامل یا محفوظ کریں", saveVideo: "ویڈیو محفوظ کریں", videoTitle: "ویڈیو کا عنوان",
+          qrTitle: "ڈیجیٹل کارڈ کیو آر", copyLink: "لنک کاپی کریں", downloadQr: "کیو آر ڈاؤن لوڈ کریں", noVideos: "ابھی کوئی محفوظ ویڈیو نہیں۔ اوپر ویڈیو لنک شامل کریں۔", watch: "دیکھیں", delete: "حذف کریں",
+          copied: "کلپ بورڈ پر کاپی ہو گیا", copiedNumber: "کاپی ہو گیا: 0300 6105139", copyError: "خودکار کاپی نہیں ہو سکی۔ براہ کرم نمبر خود کاپی کریں۔", saved: "ویڈیو محفوظ ہو گئی", deleted: "ویڈیو حذف ہو گئی",
+          invalidVideo: "درست http یا https ویڈیو لنک درج کریں۔", storageError: "اس براؤزر میں ویڈیوز محفوظ نہیں ہو سکیں۔", qrError: "کیو آر کوڈ تیار نہیں ہو سکا۔ کارڈ کا لنک چیک کرکے دوبارہ کوشش کریں۔",
+          serviceResponse: (title, info) => `${title}: ${info} معائنے یا مزید معلومات کے لیے ${PHONE_DISPLAY} پر کال کریں۔`,
+          locationAnswer: "ہوپ اینکسی/ایچ-80، جیل روڈ، سرگودھا، پاکستان میں واقع ہے۔ راستے کے لیے مقام کا کارڈ کھولیں۔",
+          contactAnswer: `ہوپ سے رابطے یا واٹس ایپ کے لیے ${PHONE_DISPLAY} پر کال کریں۔`,
+          generalAnswer: `میں ہوپ کی تھراپی اور معاون خدمات، مقام اور رابطے کی معلومات دے سکتا ہوں۔ اپائنٹمنٹ یا معلومات کے لیے ${PHONE_DISPLAY} پر کال کریں۔`,
+          noMatch: `خدمات، مقام یا رابطے کے بارے میں پوچھیں۔ مزید معلومات کے لیے ${PHONE_DISPLAY} پر کال کریں۔`
+        }
+      };
+      let language = "en";
+      let toastTimeout;
+      const byId = id => document.getElementById(id);
+      const t = key => words[language][key];
 
-    function getLiveCardUrl() {
-      const loc = window.location;
-      if (loc && (loc.protocol === "http:" || loc.protocol === "https:")) {
-        return loc.href;
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
       }
-      return "https://hopeslt.com/";
-    }
-
-    const SERVICES = [
-      {
-        enTitle: "Speech & Language Therapy",
-        urTitle: "اسپیچ اور لینگویج تھراپی",
-        enDesc: "Articulation, expressive & receptive language, fluency, and social communication.",
-        urDesc: "بولنے کی صفائی، زبان کی سمجھ بوجھ، روانی اور سماجی رابطے کی تھراپی۔",
-        info: "Speech & Language Therapy helps children build clear articulation, vocabulary, comprehension, and everyday communication skills."
-      },
-      {
-        enTitle: "Hearing Assessment & Rehabilitation",
-        urTitle: "سماعت کا معائنہ اور بحالی",
-        enDesc: "Hearing screening, auditory training, and listening support for clearer sound access.",
-        urDesc: "سماعت کی جانچ، سننے کی مشقیں اور آواز کو بہتر طور پر سمجھنے میں مدد۔",
-        info: "Hearing Assessment & Rehabilitation supports early identification of hearing needs along with auditory training and family guidance."
-      },
-      {
-        enTitle: "Autism & ABA Support",
-        urTitle: "آٹزم اور اے بی اے سپورٹ",
-        enDesc: "Structured, compassionate behavioral and communication support tailored to each child.",
-        urDesc: "ہر بچے کی ضرورت کے مطابق منظم، ہمدردانہ رویے اور رابطے کی رہنمائی۔",
-        info: "Autism & ABA Support uses positive, structured, child-friendly strategies to encourage communication, play, and daily routines."
-      },
-      {
-        enTitle: "Occupational Therapy",
-        urTitle: "آکوپیشنل تھراپی",
-        enDesc: "Fine motor skills, sensory integration, hand coordination, and daily living tasks.",
-        urDesc: "ہاتھوں کی مہارت، حسی توازن اور روزمرہ کے کاموں میں خود مختاری۔",
-        info: "Occupational Therapy focuses on sensory processing, fine and gross motor coordination, and independence in daily activities."
-      },
-      {
-        enTitle: "Special Education & IEPs",
-        urTitle: "اسپیشل ایجوکیشن اور آئی ای پیز",
-        enDesc: "Individualized Education Plans aligned with each learner's strengths and pace.",
-        urDesc: "بچے کی صلاحیت اور رفتار کے مطابق انفرادی تعلیمی منصوبے (IEPs)۔",
-        info: "Special Education & IEPs provide personalized learning goals in literacy, numeracy, attention, and classroom readiness."
-      },
-      {
-        enTitle: "Physiotherapy & Rehabilitation",
-        urTitle: "فزیوتھراپی اور بحالی",
-        enDesc: "Posture, balance, mobility, and physical strength support in a safe setting.",
-        urDesc: "جسمانی توازن، حرکت، پٹھوں کی مضبوطی اور بحالی کے لیے محفوظ رہنمائی۔",
-        info: "Physiotherapy & Rehabilitation supports posture, balance, motor strength, and comfortable movement."
-      },
-      {
-        enTitle: "Early Intervention",
-        urTitle: "ابتدائی مداخلت (Early Intervention)",
-        enDesc: "Timely developmental support in early childhood for stronger long-term progress.",
-        urDesc: "بچپن کے ابتدائی برسوں میں بروقت رہنمائی تاکہ بہتر ترقی ہو سکے۔",
-        info: "Early Intervention offers early developmental support for young children showing speech, social, or motor delays."
-      },
-      {
-        enTitle: "Parent Guidance & Training",
-        urTitle: "والدین کی رہنمائی اور تربیت",
-        enDesc: "Practical home strategies so parents can reinforce progress every day.",
-        urDesc: "گھر پر بچوں کے ساتھ مشق کرنے کے آسان طریقے تاکہ روزانہ بہتری آئے۔",
-        info: "Parent Guidance & Training equips parents and caregivers with practical home routines to reinforce therapy goals."
+      function serviceIcon(name) {
+        const paths = {
+          speech: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+          hearing: '<path d="M5 10a7 7 0 0 1 14 0c0 4-4 4-4 7a3 3 0 0 1-6 0"/><path d="M9 10a3 3 0 0 1 6 0c0 2-2 2-2 4"/>',
+          autism: '<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14a4 4 0 0 0 7 0"/>',
+          occupational: '<path d="M8 12V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v8a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-4a2 2 0 0 1 3-3l2 2"/>',
+          education: '<path d="m3 9 9-5 9 5-9 5z"/><path d="M7 12v5c3 2 7 2 10 0v-5M21 9v6"/>',
+          physical: '<circle cx="12" cy="5" r="2"/><path d="m9 21 2-6-4-3 2-4 4 3 3 1M11 15l-5 2M14 12l4 4 2 1"/>',
+          early: '<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6.5-8 11-8 11z"/><path d="M12 9v6m-3-3h6"/>',
+          parent: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-5a5 5 0 0 1 5 5"/>'
+        };
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]}</svg>`;
       }
-    ];
-
-    const DEFAULT_VIDEOS = [
-      { title: "Hope Speech & Autism Sargodha — Profile", url: TIKTOK_PROFILE_URL },
-      { title: "Speech & Communication Activities", url: TIKTOK_PROFILE_URL },
-      { title: "Autism & Early Learning Support", url: TIKTOK_PROFILE_URL }
-    ];
-
-    let currentLang = "en";
-
-    function initEmblems() {
-      const svgEl = document.getElementById("heroHopeSvg");
-      const imgEl = document.getElementById("websiteEmblemImg");
-      if (svgEl && imgEl) {
-        const serializer = new XMLSerializer();
-        const svgStr = serializer.serializeToString(svgEl);
-        imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+      function renderServices() {
+        byId("servicesGrid").innerHTML = services.map((service, index) => `
+          <button class="service-card${language === "ur" ? " urdu" : ""}" type="button" data-service="${index}">
+            <span class="service-icon">${serviceIcon(service.icon)}</span>
+            <span><span class="service-title">${escapeHtml(language === "ur" ? service.ur : service.en)}</span>
+            <span class="service-description" style="display:block">${escapeHtml(language === "ur" ? service.urDesc : service.enDesc)}</span>
+            <span class="service-link">${escapeHtml(t("askAi"))}</span></span>
+          </button>`).join("");
+        byId("servicesGrid").querySelectorAll("[data-service]").forEach(button => button.addEventListener("click", () => askAboutService(Number(button.dataset.service))));
       }
-    }
+      function setLanguage(next) {
+        language = next;
+        const isUrdu = language === "ur";
+        document.documentElement.lang = language;
+        document.documentElement.dir = isUrdu ? "rtl" : "ltr";
+        byId("languageButton").textContent = isUrdu ? "English" : "اردو";
+        byId("languageButton").setAttribute("aria-label", isUrdu ? "Switch to English" : "زبان اردو میں تبدیل کریں");
+        byId("topLocation").textContent = isUrdu ? "سرگودھا • پاکستان" : "SARGODHA • PAKISTAN";
+        byId("brandTitle").textContent = isUrdu ? "ہوپ سینٹر" : "HOPE CENTER";
+        byId("brandSubtitle").textContent = isUrdu ? "اسپیچ • سماعت • آٹزم کیئر" : "SPEECH • HEARING • AUTISM CARE";
+        byId("brandTagline").textContent = isUrdu ? "ہمدردانہ نگہداشت، روشن تر امکانات" : "Compassionate Care. Brighter Possibilities.";
+        byId("brandIntro").textContent = isUrdu
+          ? "ذاتی تھراپی، خاندانی رہنمائی اور محبت بھرے ماحول کے ذریعے رابطے، سیکھنے اور خود مختاری میں مدد۔"
+          : "Supporting communication, learning and independence through personalized therapy, family guidance and a caring environment.";
+        document.querySelectorAll("[data-i18n]").forEach(element => { element.textContent = t(element.dataset.i18n); });
+        document.querySelectorAll(".urdu").forEach(element => element.classList.remove("urdu"));
+        document.querySelectorAll("[data-i18n]").forEach(element => element.classList.toggle("urdu", isUrdu));
+        byId("videoTitle").placeholder = t("videoTitle");
+        byId("chatInput").placeholder = isUrdu ? "اسپیچ، آٹزم، سماعت کے بارے میں پوچھیں..." : "Ask about speech, autism, hearing...";
+        renderServices();
+        renderSuggestions();
+      }
+      function showToast(message) {
+        const toast = byId("toast");
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => { toast.hidden = true; }, 2500);
+      }
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.setAttribute("readonly", "");
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.append(textarea);
+            textarea.select();
+            const copied = document.execCommand("copy");
+            textarea.remove();
+            if (!copied) throw new Error("Clipboard copy was denied");
+          }
+          showToast(t("copied"));
+        } catch (error) {
+          showToast(t("copyError"));
+        }
+      }
+      function cardUrl() {
+        return /^https?:$/.test(window.location.protocol) ? window.location.href : "https://hopeslt.com/";
+      }
+      function openModal(id) {
+        const modal = byId(id);
+        modal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        const focusable = modal.querySelector("button, input, a[href]");
+        if (focusable) focusable.focus();
+      }
+      function closeModal(modal) {
+        modal.classList.remove("is-open");
+        if (!document.querySelector(".modal.is-open")) document.body.style.overflow = "";
+      }
+      function readVideos() {
+        try {
+          const data = localStorage.getItem(VIDEO_STORAGE_KEY);
+          if (!data) return [];
+          const items = JSON.parse(data);
+          if (!Array.isArray(items)) throw new Error("Saved video data is invalid");
+          return items.filter(item => {
+            if (!item || typeof item.title !== "string" || typeof item.url !== "string") return false;
+            try { return ["http:", "https:"].includes(new URL(item.url).protocol); }
+            catch (error) { return false; }
+          });
+        } catch (error) {
+          showToast(t("storageError"));
+          return [];
+        }
+      }
+      function storeVideos(videos) {
+        try {
+          localStorage.setItem(VIDEO_STORAGE_KEY, JSON.stringify(videos));
+          return true;
+        } catch (error) {
+          showToast(t("storageError"));
+          return false;
+        }
+      }
+      function renderVideos() {
+        const videos = readVideos();
+        const list = byId("videoList");
+        if (!videos.length) {
+          list.innerHTML = `<p class="empty-state">${escapeHtml(t("noVideos"))}</p>`;
+          return;
+        }
+        list.innerHTML = videos.map((video, index) => {
+          let safeUrl = "#";
+          try {
+            const parsed = new URL(video.url);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") safeUrl = parsed.href;
+          } catch (error) {}
+          return `<div class="video-row"><div class="video-meta"><div class="video-title">${escapeHtml(video.title)}</div><a class="video-url" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(video.url)}</a></div><div class="video-actions"><a class="small-button" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("watch"))}</a><button class="small-button small-button-delete" type="button" data-delete-video="${index}">${escapeHtml(t("delete"))}</button></div></div>`;
+        }).join("");
+        list.querySelectorAll("[data-delete-video]").forEach(button => button.addEventListener("click", () => {
+          const current = readVideos();
+          current.splice(Number(button.dataset.deleteVideo), 1);
+          if (storeVideos(current)) { renderVideos(); showToast(t("deleted")); }
+        }));
+      }
+      function addVideo(event) {
+        event.preventDefault();
+        const title = byId("videoTitle").value.trim();
+        const rawUrl = byId("videoUrl").value.trim();
+        let url;
+        try { url = new URL(rawUrl); } catch (error) { showToast(t("invalidVideo")); return; }
+        if (!title || !["http:", "https:"].includes(url.protocol)) { showToast(t("invalidVideo")); return; }
+        const videos = readVideos();
+        videos.unshift({ title, url: url.href });
+        if (storeVideos(videos)) {
+          byId("videoForm").reset();
+          renderVideos();
+          showToast(t("saved"));
+        }
+      }
+      function qrMultiply(x, y) {
+        let result = 0;
+        for (let i = 7; i >= 0; i--) {
+          result = (result << 1) ^ ((result >>> 7) * 0x11d);
+          result ^= ((y >>> i) & 1) * x;
+        }
+        return result;
+      }
+      function qrDivisor(degree) {
+        const result = Array(degree).fill(0);
+        result[degree - 1] = 1;
+        let root = 1;
+        for (let i = 0; i < degree; i++) {
+          for (let j = 0; j < degree; j++) {
+            result[j] = qrMultiply(result[j], root);
+            if (j + 1 < degree) result[j] ^= result[j + 1];
+          }
+          root = qrMultiply(root, 2);
+        }
+        return result;
+      }
+      function qrRemainder(data, degree) {
+        const divisor = qrDivisor(degree);
+        const result = Array(degree).fill(0);
+        for (const byte of data) {
+          const factor = byte ^ result.shift();
+          result.push(0);
+          for (let i = 0; i < degree; i++) result[i] ^= qrMultiply(divisor[i], factor);
+        }
+        return result;
+      }
+      function encodeQr(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const dataCapacity = [19, 34, 55, 80, 108, 136];
+        const eccPerBlock = [7, 10, 15, 20, 26, 18];
+        const version = dataCapacity.findIndex(capacity => bytes.length <= capacity - 2);
+        if (version < 0) throw new Error("The digital card URL is too long for this QR code.");
+        const versionNumber = version + 1;
+        const blockCount = versionNumber === 6 ? 2 : 1;
+        const blockDataLength = dataCapacity[version] / blockCount;
+        const capacityBits = dataCapacity[version] * 8;
+        const bits = [];
+        const appendBits = (value, count) => { for (let bit = count - 1; bit >= 0; bit--) bits.push((value >>> bit) & 1); };
+        appendBits(4, 4);
+        appendBits(bytes.length, 8);
+        bytes.forEach(byte => appendBits(byte, 8));
+        for (let i = 0; i < Math.min(4, capacityBits - bits.length); i++) bits.push(0);
+        while (bits.length % 8) bits.push(0);
+        const data = [];
+        for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((value, bit) => (value << 1) | bit, 0));
+        for (let pad = 0; data.length < dataCapacity[version]; pad++) data.push(pad % 2 ? 0x11 : 0xec);
+        const blocks = [];
+        for (let i = 0; i < blockCount; i++) {
+          const chunk = data.slice(i * blockDataLength, (i + 1) * blockDataLength);
+          blocks.push({ data: chunk, ecc: qrRemainder(chunk, eccPerBlock[version]) });
+        }
+        const codewords = [];
+        for (let i = 0; i < blockDataLength; i++) blocks.forEach(block => codewords.push(block.data[i]));
+        for (let i = 0; i < eccPerBlock[version]; i++) blocks.forEach(block => codewords.push(block.ecc[i]));
 
-    function renderServices() {
-      const grid = document.getElementById("servicesGrid");
-      if (!grid) return;
-      grid.innerHTML = SERVICES.map((s, idx) => {
-        const title = currentLang === "ur" ? s.urTitle : s.enTitle;
-        const desc = currentLang === "ur" ? s.urDesc : s.enDesc;
-        return `
-          <button
-            type="button"
-            onclick="askAboutService(${idx})"
-            class="text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-sm transition cursor-pointer flex flex-col justify-between ${currentLang === "ur" ? "urdu-font" : ""}"
-          >
-            <div>
-              <div class="text-xs font-extrabold text-slate-900">${title}</div>
-              <p class="mt-1.5 text-[11.5px] text-slate-600 leading-relaxed">${desc}</p>
-            </div>
-            <span class="mt-3 inline-block text-[10.5px] font-bold text-indigo-700">
-              ${currentLang === "ur" ? "مزید جانیں ←" : "Ask AI →"}
-            </span>
-          </button>
-        `;
-      }).join("");
-    }
+        const size = versionNumber * 4 + 17;
+        const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+        const setFunction = (x, y, value) => { matrix[y][x] = value; };
+        function finder(cx, cy) {
+          for (let dy = -1; dy <= 7; dy++) for (let dx = -1; dx <= 7; dx++) {
+            const x = cx + dx, y = cy + dy;
+            if (x >= 0 && y >= 0 && x < size && y < size) {
+              const distance = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+              setFunction(x, y, distance !== 2 && distance <= 3);
+            }
+          }
+        }
+        finder(0, 0); finder(size - 7, 0); finder(0, size - 7);
+        for (let i = 8; i < size - 8; i++) {
+          setFunction(6, i, i % 2 === 0);
+          setFunction(i, 6, i % 2 === 0);
+        }
+        const alignment = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]][versionNumber - 1];
+        for (const y of alignment) for (const x of alignment) {
+          if (matrix[y][x] !== null) continue;
+          for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+            setFunction(x + dx, y + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          }
+        }
+        const formatData = 1 << 3;
+        let remainder = formatData;
+        for (let i = 0; i < 10; i++) remainder = (remainder << 1) ^ (((remainder >>> 9) & 1) * 0x537);
+        const format = ((formatData << 10) | remainder) ^ 0x5412;
+        const formatBit = i => ((format >>> i) & 1) !== 0;
+        for (let i = 0; i <= 5; i++) setFunction(8, i, formatBit(i));
+        setFunction(8, 7, formatBit(6)); setFunction(8, 8, formatBit(7)); setFunction(7, 8, formatBit(8));
+        for (let i = 9; i < 15; i++) setFunction(14 - i, 8, formatBit(i));
+        for (let i = 0; i < 8; i++) setFunction(size - 1 - i, 8, formatBit(i));
+        for (let i = 8; i < 15; i++) setFunction(8, size - 15 + i, formatBit(i));
+        setFunction(8, size - 8, true);
 
-    function toggleLanguage() {
-      currentLang = currentLang === "en" ? "ur" : "en";
-      const isUr = currentLang === "ur";
-      document.documentElement.lang = isUr ? "ur" : "en";
-      document.documentElement.dir = isUr ? "rtl" : "ltr";
-
-      document.getElementById("langToggleBtn").textContent = isUr ? "English" : "اردو";
-      document.getElementById("lblLocationTop").textContent = isUr ? "سرگودھا • پاکستان" : "SARGODHA • PAKISTAN";
-      document.getElementById("lblAiBtn").textContent = isUr ? "اے آئی اسسٹنٹ" : "AI Assistant";
-      document.getElementById("lblTitle").textContent = isUr ? "ہوپ سینٹر (HOPE CENTER)" : "HOPE CENTER";
-      document.getElementById("lblSubtitle").textContent = isUr ? "اسپیچ • سماعت • آٹزم کیئر" : "SPEECH • HEARING • AUTISM CARE";
-      document.getElementById("lblTagline").textContent = isUr
-        ? "ہمدردانہ نگہداشت، روشن تر امکانات"
-        : "Compassionate Care. Brighter Possibilities.";
-      document.getElementById("lblIntro").textContent = isUr
-        ? "ذاتی توجہ، خاندانی رہنمائی اور محبت بھرے ماحول کے ذریعے بچوں کی بات چیت، سیکھنے اور خود مختاری میں مدد۔"
-        : "Supporting communication, learning and independence through personalized therapy, family guidance and a caring environment.";
-      document.getElementById("lblConnectTitle").textContent = isUr ? "ہوپ سے رابطہ کریں" : "Connect With Hope";
-      document.getElementById("lblCallLabel").textContent = isUr ? "فون نمبر" : "CALL NUMBER";
-      document.getElementById("lblServicesTitle").textContent = isUr ? "ہماری تھراپی اور معاون خدمات" : "OUR THERAPY & SUPPORT";
-      document.getElementById("lblShareBtn").textContent = isUr ? "واٹس ایپ شیئر" : "SHARE CARD";
-      document.getElementById("lblQrBtn").textContent = isUr ? "کیو آر کوڈ" : "QR CODE";
-      document.getElementById("lblFooterNote").textContent = isUr
-        ? "ہوپ | اسپیچ، ہیئرنگ اینڈ آٹزم کیئر سینٹر — سرگودھا"
-        : "HOPE | Speech, Hearing & Autism Care Center — Sargodha";
-
-      [
-        "lblLocationTop", "lblTitle", "lblSubtitle", "lblTagline",
-        "lblIntro", "lblConnectTitle", "lblCallLabel", "lblServicesTitle",
-        "lblShareBtn", "lblQrBtn", "lblFooterNote"
-      ].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("urdu-font", isUr);
+        let bitIndex = 0;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const upward = ((right + 1) & 2) === 0;
+            const y = upward ? size - 1 - vert : vert;
+            for (let offset = 0; offset < 2; offset++) {
+              const x = right - offset;
+              if (matrix[y][x] !== null) continue;
+              let dark = bitIndex < codewords.length * 8 && ((codewords[bitIndex >>> 3] >>> (7 - (bitIndex & 7))) & 1) !== 0;
+              bitIndex++;
+              if ((x + y) % 2 === 0) dark = !dark;
+              setFunction(x, y, dark);
+            }
+          }
+        }
+        return matrix;
+      }
+      function drawQr(canvas, text) {
+        const matrix = encodeQr(text);
+        const size = matrix.length;
+        const quietZone = 4;
+        const scale = 5;
+        const side = (size + quietZone * 2) * scale;
+        canvas.width = side;
+        canvas.height = side;
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, side, side);
+        context.fillStyle = "#142d4e";
+        for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+          if (matrix[y][x]) context.fillRect((x + quietZone) * scale, (y + quietZone) * scale, scale, scale);
+        }
+        overlayLogo(canvas);
+      }
+      function overlayLogo(canvas) {
+        const context = canvas.getContext("2d");
+        const x = canvas.width / 2;
+        const radius = canvas.width * .064;
+        context.beginPath();
+        context.arc(x, x, radius, 0, Math.PI * 2);
+        context.fillStyle = "#fff";
+        context.fill();
+        context.lineWidth = 3;
+        context.strokeStyle = "#173d62";
+        context.stroke();
+        context.fillStyle = "#173d62";
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.font = `900 ${Math.round(radius * .65)}px Arial,sans-serif`;
+        context.fillText("HOPE", x, x);
+      }
+      async function createQr() {
+        const canvas = byId("qrCanvas");
+        const url = cardUrl();
+        byId("qrUrl").textContent = url;
+        try {
+          drawQr(canvas, url);
+          return true;
+        } catch (error) {
+          showToast(t("qrError"));
+          return false;
+        }
+      }
+      function addMessage(text, isUser) {
+        const message = document.createElement("div");
+        message.className = `message${isUser ? " message-user" : ""}`;
+        message.textContent = text;
+        byId("chatMessages").append(message);
+        byId("chatMessages").scrollTop = byId("chatMessages").scrollHeight;
+      }
+      function findService(query) {
+        const value = query.toLocaleLowerCase();
+        const terms = [
+          ["speech", "language", "stutter", "articulation", "بول", "اسپیچ"],
+          ["hearing", "hear", "auditory", "سماعت"],
+          ["autism", "aba", "آٹزم"],
+          ["occupational", "sensory", "fine motor", "آکوپیشنل"],
+          ["special education", "iep", "learning plan", "تعلیم"],
+          ["physiotherapy", "physical therapy", "rehabilitation", "فزیوتھراپی"],
+          ["early intervention", "early support", "ابتدائی"],
+          ["parent", "caregiver", "family training", "والدین"]
+        ];
+        const index = terms.findIndex(wordsForService => wordsForService.some(word => value.includes(word)));
+        return index < 0 ? null : services[index];
+      }
+      function responseTo(query) {
+        const value = query.toLocaleLowerCase();
+        const service = findService(value);
+        if (service) return t("serviceResponse")(language === "ur" ? service.ur : service.en, language === "ur" ? service.urInfo : service.info);
+        if (/(where|location|address|map|located|مقام|پتہ|کہاں)/i.test(value)) return t("locationAnswer");
+        if (/(call|phone|contact|whatsapp|number|نمبر|رابطہ|فون|کال)/i.test(value)) return t("contactAnswer");
+        if (/(service|therapy|help|support|خدمات|تھراپی|مدد)/i.test(value)) return t("generalAnswer");
+        return t("noMatch");
+      }
+      function sendMessage(query) {
+        const clean = query.trim();
+        if (!clean) return;
+        addMessage(clean, true);
+        addMessage(responseTo(clean), false);
+        byId("chatInput").value = "";
+        renderSuggestions();
+      }
+      function renderSuggestions() {
+        const input = byId("chatInput");
+        const query = input.value.trim().toLocaleLowerCase();
+        const matches = services.filter(service => !query || `${service.en} ${service.ur} ${service.enDesc}`.toLocaleLowerCase().includes(query));
+        byId("suggestions").innerHTML = matches.slice(0, 8).map(service => {
+          const index = services.indexOf(service);
+          return `<button class="suggestion" type="button" data-suggest="${index}">${escapeHtml(language === "ur" ? service.ur : service.en)}</button>`;
+        }).join("");
+        byId("suggestions").querySelectorAll("[data-suggest]").forEach(button => button.addEventListener("click", () => sendMessage(services[Number(button.dataset.suggest)][language === "ur" ? "ur" : "en"])));
+      }
+      function askAboutService(index) {
+        if (!Number.isInteger(index) || !services[index]) return;
+        openAssistant();
+        sendMessage(language === "ur" ? services[index].ur : services[index].en);
+      }
+      function openAssistant() {
+        openModal("chatModal");
+        if (!byId("chatMessages").childElementCount) addMessage(t("greeting"), false);
+        renderSuggestions();
+        byId("chatInput").focus();
+      }
+      byId("languageButton").addEventListener("click", () => setLanguage(language === "en" ? "ur" : "en"));
+      byId("openAssistant").addEventListener("click", openAssistant);
+      byId("openTiktok").addEventListener("click", () => { renderVideos(); openModal("tiktokModal"); });
+      byId("videoForm").addEventListener("submit", addVideo);
+      byId("copyNumber").addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(PHONE_RAW);
+          else {
+            const field = document.createElement("textarea");
+            field.value = PHONE_RAW; field.style.position = "fixed"; field.style.opacity = "0";
+            document.body.append(field); field.select();
+            const copied = document.execCommand("copy"); field.remove();
+            if (!copied) throw new Error("Clipboard copy was denied");
+          }
+          showToast(t("copiedNumber"));
+        } catch (error) { showToast(t("copyError")); }
       });
-
+      byId("shareCard").addEventListener("click", () => {
+        const message = `HOPE | Speech, Hearing & Autism Care Center (Sargodha)\nContact: ${PHONE_DISPLAY}\nDigital Card: ${cardUrl()}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      });
+      byId("openQr").addEventListener("click", async () => {
+        const canvas = byId("qrCanvas");
+        canvas.dataset.generated = "";
+        openModal("qrModal");
+        if (await createQr()) canvas.dataset.generated = "true";
+      });
+      byId("copyLink").addEventListener("click", () => copyText(cardUrl()));
+      byId("downloadQr").addEventListener("click", () => {
+        const canvas = byId("qrCanvas");
+        if (!canvas.dataset.generated) { showToast(t("qrError")); return; }
+        const link = document.createElement("a");
+        link.download = "hope-digital-card-qr.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+      byId("chatInput").addEventListener("focus", renderSuggestions);
+      byId("chatInput").addEventListener("input", renderSuggestions);
+      byId("chatForm").addEventListener("submit", event => { event.preventDefault(); sendMessage(byId("chatInput").value); });
+      document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeModal(button.closest(".modal"))));
+      document.querySelectorAll(".modal").forEach(modal => modal.addEventListener("click", event => { if (event.target === modal) closeModal(modal); }));
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") document.querySelectorAll(".modal.is-open").forEach(closeModal);
+      });
       renderServices();
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        box.classList.add("hidden");
-      }, 2400);
-    }
-
-    function copyNumber() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(PHONE_RAW).catch(() => {});
-      }
-      showToast(`Copied: ${PHONE_DISPLAY}`);
-    }
-
-    function shareOnWhatsApp() {
-      const cardUrl = getLiveCardUrl();
-      const text = `HOPE | Speech, Hearing & Autism Care Center (Sargodha)\nContact: ${PHONE_DISPLAY}\nDigital Card: ${cardUrl}`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    }
-
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove("hidden");
-      el.classList.add("flex");
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.add("hidden");
-      el.classList.remove("flex");
-    }
-
-    function getStoredVideos() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_VIDEOS);
-        if (!raw) return DEFAULT_VIDEOS.slice();
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_VIDEOS.slice();
-      } catch (_) {
-        return DEFAULT_VIDEOS.slice();
-      }
-    }
-
-    function saveStoredVideos(list) {
-      try {
-        localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(list));
-      } catch (_) {}
-    }
-
-    function renderTikTokVideos() {
-      const listEl = document.getElementById("tiktokVideoList");
-      if (!listEl) return;
-      const videos = getStoredVideos();
-      listEl.innerHTML = videos.map((v, i) => `
-        <div class="rounded-2xl border border-slate-200 bg-white p-3.5 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.title)}</div>
-            <a href="${escapeAttr(v.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-indigo-700 hover:underline truncate block">
-              ${escapeHtml(v.url)}
-            </a>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <a href="${escapeAttr(v.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800">
-              Watch
-            </a>
-            ${i >= DEFAULT_VIDEOS.length ? `<button type="button" onclick="removeTikTokVideo(${i})" class="px-2 py-1.5 rounded-lg bg-red-50 text-red-700 text-[11px] font-bold hover:bg-red-100 cursor-pointer">✕</button>` : ""}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openTikTokModal() {
-      renderTikTokVideos();
-      openModal("tiktokModal");
-    }
-
-    function addTikTokVideo(e) {
-      e.preventDefault();
-      const titleInput = document.getElementById("ttTitleInput");
-      const urlInput = document.getElementById("ttUrlInput");
-      const title = (titleInput.value || "").trim();
-      const url = (urlInput.value || "").trim();
-      if (!title || !url) return;
-      const videos = getStoredVideos();
-      videos.unshift({ title, url });
-      saveStoredVideos(videos);
-      titleInput.value = "";
-      urlInput.value = "";
-      renderTikTokVideos();
-      showToast("Video saved");
-    }
-
-    function removeTikTokVideo(index) {
-      const videos = getStoredVideos();
-      videos.splice(index, 1);
-      saveStoredVideos(videos);
-      renderTikTokVideos();
-    }
-
-    function drawQrMatrix(canvas, text) {
-      const ctx = canvas.getContext("2d");
-      const size = canvas.width;
-      const modules = 25;
-      const margin = 16;
-      const cell = (size - margin * 2) / modules;
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
-      const matrix = Array.from({ length: modules }, () => Array(modules).fill(false));
-
-      function placeFinder(r0, c0) {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-         
+      byId("chatMessages").setAttribute("dir", "auto");
+    })();
+  </script>
+</body>
+</html>
