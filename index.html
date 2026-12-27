@@ -34,7 +34,7 @@
     button, a { -webkit-tap-highlight-color: transparent; }
     button { color: inherit; }
     a { color: inherit; }
-    .page { width: min(100% - 28px, 900px); margin: 28px auto; }
+    .page { width: min(100% - 28px, 680px); margin: 28px auto; }
     .card {
       overflow: hidden;
       padding: clamp(20px, 5vw, 48px);
@@ -91,16 +91,23 @@
     .button-copy { background: white; }
     .services-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .service-card {
-      display: flex; width: 100%; min-height: 150px; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px;
-      border: 1px solid var(--line); border-radius: 18px; background: white; text-align: start;
+      display: flex; width: 100%; min-height: 82px; align-items: center; gap: 13px; padding: 13px 15px;
+      border: 1px solid var(--line); border-radius: 20px; background: #f7fafb; text-align: start;
       cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
     }
     .service-card:hover { transform: translateY(-2px); border-color: #badced; box-shadow: 0 7px 18px rgba(32, 79, 108, .07); }
-    .service-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: #edf7fb; color: #287dac; }
+    .service-icon { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border: 1px solid #e0e8ed; border-radius: 16px; background: #fff; color: #287dac; }
     .service-icon svg { width: 22px; height: 22px; }
-    .service-title { margin: 1px 0 5px; color: var(--ink); font-size: 13px; font-weight: 850; }
-    .service-description { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
-    .service-link { display: inline-block; margin-top: 7px; color: #277dac; font-size: 10px; font-weight: 800; }
+    .service-card:nth-child(2) .service-icon { background: #fff8e8; color: #c78713; }
+    .service-card:nth-child(3) .service-icon { background: #eff8e8; color: #648a31; }
+    .service-card:nth-child(4) .service-icon { background: #fff5e8; color: #c17a20; }
+    .service-card:nth-child(5) .service-icon { background: #f1effb; color: #7358a5; }
+    .service-card:nth-child(6) .service-icon { background: #eef5ff; color: #4d7fb6; }
+    .service-card:nth-child(7) .service-icon { background: #eef8ef; color: #4f8c58; }
+    .service-card:nth-child(8) .service-icon { background: #fff3ed; color: #bd7352; }
+    .service-title { display: block; margin: 1px 0 3px; color: var(--ink); font-size: 13px; font-weight: 850; }
+    .service-description { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .service-link { display: inline-block; margin-top: 5px; color: #277dac; font-size: 10px; font-weight: 800; }
     .bottom-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 27px; }
     .bottom-actions .button { min-height: 48px; border-radius: 15px; font-size: 12px; letter-spacing: .04em; }
     .button-share { border-color: var(--navy); background: var(--navy); color: #fff; }
@@ -149,15 +156,14 @@
     .toast[hidden] { display: none; }
     .urdu { font-family: "Noto Nastaliq Urdu", "Segoe UI", serif; line-height: 2; }
     @media (min-width: 560px) {
-      .connect-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+      .connect-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .form-fields { grid-template-columns: 1fr 1fr; }
     }
     @media (min-width: 780px) {
       .page { margin-top: 42px; margin-bottom: 42px; }
-      .connect-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .service-card { min-height: 185px; }
+      .connect-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 390px) {
       .page { width: min(100% - 18px, 900px); margin: 9px auto; }
@@ -195,8 +201,9 @@
               <path id="ring-bottom" d="M 40 140 A 100 100 0 0 0 240 140"/>
             </defs>
             <circle cx="140" cy="140" r="136" fill="#fff" stroke="#173d62" stroke-width="5"/>
-            <circle cx="140" cy="140" r="119" fill="#fff" stroke="#68c2e8" stroke-width="2"/>
-            <text fill="#173d62" font-size="11.5" font-weight="700" letter-spacing=".15" font-family="Georgia,serif"><textPath href="#ring-top" startOffset="50%" text-anchor="middle">✦ Hope Speech - Hearing &amp; Autism Care Center ✦</textPath></text>
+            <circle cx="140" cy="140" r="126" fill="none" stroke="#d9413a" stroke-width="3"/>
+            <circle cx="140" cy="140" r="119" fill="#fff" stroke="#173d62" stroke-width="2"/>
+            <text fill="#173d62" font-size="11.5" font-weight="700" letter-spacing=".15" font-family="Georgia,serif"><textPath href="#ring-top" startOffset="50%" text-anchor="middle">★ Hope Speech - Hearing &amp; Autism Care Center ★</textPath></text>
             <text fill="#173d62" font-size="15" font-weight="700" letter-spacing="1" font-family="Georgia,serif"><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">Sargodha</textPath></text>
             <circle cx="140" cy="140" r="94" fill="#173d62"/>
             <g fill="#fff">
@@ -284,7 +291,7 @@
         <button class="button button-qr" id="openQr" type="button"><span aria-hidden="true">▦</span><span data-i18n="qrCode">QR CODE</span></button>
       </section>
       <footer>
-        <p class="footer-address">Annaxy/H-80, Jail Road, Sargodha • hopeslt.com</p>
+        <p class="footer-address" id="footerAddress">Annaxy/H-80, Jail Road, Sargodha • hopeslt.com</p>
         <p data-i18n="footer">HOPE | Speech, Hearing &amp; Autism Care Center — Sargodha</p>
       </footer>
     </article>
@@ -431,9 +438,13 @@
         byId("brandIntro").textContent = isUrdu
           ? "ذاتی تھراپی، خاندانی رہنمائی اور محبت بھرے ماحول کے ذریعے رابطے، سیکھنے اور خود مختاری میں مدد۔"
           : "Supporting communication, learning and independence through personalized therapy, family guidance and a caring environment.";
+        byId("footerAddress").textContent = isUrdu
+          ? "اینکسی/ایچ-80، جیل روڈ، سرگودھا • hopeslt.com"
+          : "Annaxy/H-80, Jail Road, Sargodha • hopeslt.com";
         document.querySelectorAll("[data-i18n]").forEach(element => { element.textContent = t(element.dataset.i18n); });
         document.querySelectorAll(".urdu").forEach(element => element.classList.remove("urdu"));
         document.querySelectorAll("[data-i18n]").forEach(element => element.classList.toggle("urdu", isUrdu));
+        ["brandTitle", "brandSubtitle", "brandTagline", "brandIntro", "footerAddress"].forEach(id => byId(id).classList.toggle("urdu", isUrdu));
         byId("videoTitle").placeholder = t("videoTitle");
         byId("chatInput").placeholder = isUrdu ? "اسپیچ، آٹزم، سماعت کے بارے میں پوچھیں..." : "Ask about speech, autism, hearing...";
         renderServices();
@@ -660,7 +671,7 @@
         const matrix = encodeQr(text);
         const size = matrix.length;
         const quietZone = 4;
-        const scale = 5;
+        const scale = 8;
         const side = (size + quietZone * 2) * scale;
         canvas.width = side;
         canvas.height = side;
@@ -744,7 +755,7 @@
       function renderSuggestions() {
         const input = byId("chatInput");
         const query = input.value.trim().toLocaleLowerCase();
-        const matches = services.filter(service => !query || `${service.en} ${service.ur} ${service.enDesc}`.toLocaleLowerCase().includes(query));
+        const matches = services.filter(service => !query || `${service.en} ${service.ur} ${service.enDesc} ${service.urDesc}`.toLocaleLowerCase().includes(query));
         byId("suggestions").innerHTML = matches.slice(0, 8).map(service => {
           const index = services.indexOf(service);
           return `<button class="suggestion" type="button" data-suggest="${index}">${escapeHtml(language === "ur" ? service.ur : service.en)}</button>`;
