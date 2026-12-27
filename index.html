@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -27,14 +26,13 @@
       line-height: 2;
     }
 
-    /* Circular Top Emblem Container */
     .emblem-frame {
-      width: 244px;
-      height: 244px;
+      width: 248px;
+      height: 248px;
       border-radius: 9999px;
       background: #ffffff;
       padding: 4px;
-      box-shadow: 0 14px 34px rgba(35, 44, 134, 0.18), 0 0 0 2px rgba(35, 44, 134, 0.12);
+      box-shadow: 0 14px 34px rgba(35, 44, 134, 0.16), 0 0 0 2px rgba(35, 44, 134, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -42,8 +40,8 @@
 
     @media (min-width: 640px) {
       .emblem-frame {
-        width: 268px;
-        height: 268px;
+        width: 272px;
+        height: 272px;
       }
     }
 
@@ -91,37 +89,31 @@
         </div>
       </header>
 
-      <!-- Hero Circular HOPE Emblem (Self-Contained Inline SVG, Zero External Image Dependency) -->
+      <!-- Hero Circular HOPE Emblem -->
       <section class="flex justify-center mt-6 mb-5" aria-label="HOPE Emblem">
         <div class="emblem-frame">
           <svg id="heroHopeSvg" viewBox="0 0 280 280" class="w-full h-full rounded-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HOPE Speech - Hearing & Autism Care Center Sargodha">
             <defs>
-              <path id="heroTopArc" d="M 28,140 A 112,112 0 1,1 252,140" />
+              <path id="heroTopArc" d="M 26,140 A 114,114 0 1,1 254,140" />
               <path id="heroBottomArc" d="M 38,140 A 102,102 0 0,0 242,140" />
             </defs>
 
-            <!-- Outer Navy Ring & White Band -->
             <circle cx="140" cy="140" r="137" fill="#ffffff" stroke="#232c86" stroke-width="5" />
-            <!-- Inner Red Ring -->
-            <circle cx="140" cy="140" r="120" fill="none" stroke="#dc2626" stroke-width="4.5" />
-            <!-- Main Royal/Navy Blue Disc -->
-            <circle cx="140" cy="140" r="115" fill="#232c86" />
+            <circle cx="140" cy="140" r="119" fill="none" stroke="#dc2626" stroke-width="4.5" />
+            <circle cx="140" cy="140" r="114.5" fill="#232c86" />
 
-            <!-- Top Curved Ring Text -->
-            <text fill="#232c86" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700" letter-spacing="0.2">
+            <text fill="#232c86" font-family="Georgia, 'Times New Roman', serif" font-size="11.2" font-weight="700" letter-spacing="0.15">
               <textPath href="#heroTopArc" startOffset="50%" text-anchor="middle">
-                *** Hope Speech - Hearing &amp; Autism Care Center ***
+                ★ Hope Speech - Hearing &amp; Autism Care Center ★
               </textPath>
             </text>
 
-            <!-- Bottom Curved Ring Text -->
             <text fill="#232c86" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" letter-spacing="1">
               <textPath href="#heroBottomArc" startOffset="50%" text-anchor="middle">
                 Sargodha
               </textPath>
             </text>
 
-            <!-- Center Skyline -->
             <g fill="#ffffff">
               <rect x="96" y="88" width="24" height="29" rx="1" />
               <rect x="124" y="64" width="32" height="53" rx="1" />
@@ -145,25 +137,20 @@
               <rect x="174" y="106" width="5" height="5" />
             </g>
 
-            <!-- HOPE Wordmark with Tri-Part Yellow Emblem -->
             <text x="80" y="159" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" text-anchor="middle">H</text>
             <g transform="translate(140, 145)">
               <circle r="24" fill="#232c86" stroke="#facc15" stroke-width="4.5" />
               <line x1="0" y1="-23" x2="0" y2="0" stroke="#facc15" stroke-width="2.5" />
               <line x1="0" y1="0" x2="20" y2="11.5" stroke="#facc15" stroke-width="2.5" />
               <line x1="0" y1="0" x2="-20" y2="11.5" stroke="#facc15" stroke-width="2.5" />
-              <!-- Ear -->
               <path d="M-11,-7 C-11,-12 -6,-12 -6,-7 C-6,-4 -9,-4 -9,-1" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
-              <!-- Brain -->
               <circle cx="8" cy="-7" r="4" fill="none" stroke="#ffffff" stroke-width="1.3" />
               <path d="M6,-8 Q8,-10 10,-8 M6,-6 Q8,-4 10,-6" fill="none" stroke="#ffffff" stroke-width="1" />
-              <!-- Speech -->
               <circle cx="-1" cy="11" r="3" fill="none" stroke="#ffffff" stroke-width="1.2" />
               <path d="M4,9 Q6,11 4,13" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
             </g>
             <text x="200" y="159" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" text-anchor="middle">PE</text>
 
-            <!-- Inner Center Subtext -->
             <text x="140" y="185" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="11.2" font-weight="800" text-anchor="middle" letter-spacing="0.4">
               SPEECH-HEARING &amp; AUTISM
             </text>
@@ -199,13 +186,7 @@
         </h2>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          <!-- Website with Embedded HOPE Emblem Data URI -->
-          <a
-            href="https://hopeslt.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-md transition"
-          >
+          <a href="https://hopeslt.com/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 hover:shadow-md transition">
             <span class="w-11 h-11 rounded-full overflow-hidden border-2 border-[#232c86] mb-2 bg-[#232c86] flex items-center justify-center shrink-0">
               <img id="websiteEmblemImg" alt="HOPE Emblem" class="w-full h-full object-cover" />
             </span>
@@ -213,13 +194,7 @@
             <span class="text-[11px] text-slate-500">hopeslt.com</span>
           </a>
 
-          <!-- WhatsApp Chat -->
-          <a
-            href="https://wa.me/923006105139"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition"
-          >
+          <a href="https://wa.me/923006105139" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-emerald-300 hover:shadow-md transition">
             <span class="w-11 h-11 rounded-full bg-emerald-50 flex items-center justify-center mb-2 ring-1 ring-emerald-200">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.316-9.75 9.64 0 1.7.45 3.36 1.3 4.82L2.27 21.75l5.18-1.34a9.81 9.81 0 0 0 4.55 1.13c5.385 0 9.75-4.316 9.75-9.64 0-5.324-4.365-9.65-9.75-9.65Zm5.35 13.71c-.22.62-1.29 1.18-1.78 1.25-.48.07-1.08.1-1.75-.11-.4-.13-.92-.3-1.59-.59-2.8-1.2-4.63-3.98-4.77-4.17-.14-.19-1.14-1.5-1.14-2.86 0-1.36.72-2.03.97-2.31.26-.28.56-.35.75-.35h.54c.17 0 .41-.06.64.49.24.57.81 1.96.88 2.1.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.3-.12.59.17.29.74 1.21 1.59 1.96 1.09.96 2.01 1.26 2.3 1.4.29.14.46.12.63-.07.17-.19.73-.84.92-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.7-.15 1.32Z" fill="#22C55E" />
@@ -229,13 +204,7 @@
             <span class="text-[11px] text-slate-500">Chat Directly</span>
           </a>
 
-          <!-- TikTok Live Profile (@hope.speech.autism) -->
-          <a
-            href="https://www.tiktok.com/@hope.speech.autism"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 hover:shadow-md transition"
-          >
+          <button type="button" onclick="openTikTokModal()" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 hover:shadow-md transition cursor-pointer">
             <span class="w-11 h-11 rounded-full bg-slate-900 flex items-center justify-center mb-2">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M16.6 3c.42 1.72 1.45 2.86 3.16 3.16v2.76a6.12 6.12 0 0 1-3.14-.88v6.28c0 3.38-2.74 5.9-6.12 5.9-3.38 0-6.1-2.54-6.1-5.92 0-3.25 2.52-5.85 5.74-5.92v2.83a3.12 3.12 0 0 0-2.92 3.12c0 1.74 1.36 3.14 3.09 3.14 1.8 0 3.24-1.36 3.24-3.18V3h3.05Z" fill="#ffffff" />
@@ -243,15 +212,9 @@
             </span>
             <span class="text-sm font-bold text-slate-900">TikTok</span>
             <span class="text-[11px] text-slate-500">@hope.speech.autism</span>
-          </a>
+          </button>
 
-          <!-- Facebook -->
-          <a
-            href="https://www.facebook.com/search/top?q=hope%20speech%20%26%20autism%20care%20center"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-md transition"
-          >
+          <a href="https://www.facebook.com/search/top?q=hope%20speech%20%26%20autism%20care%20center" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 hover:shadow-md transition">
             <span class="w-11 h-11 rounded-full bg-blue-50 flex items-center justify-center mb-2 ring-1 ring-blue-200">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" fill="#1877F2" />
@@ -262,13 +225,7 @@
             <span class="text-[11px] text-slate-500">Official Page</span>
           </a>
 
-          <!-- Instagram -->
-          <a
-            href="https://www.instagram.com/hopesltautism/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-pink-300 hover:shadow-md transition"
-          >
+          <a href="https://www.instagram.com/hopesltautism/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-pink-300 hover:shadow-md transition">
             <span class="w-11 h-11 rounded-full bg-pink-50 flex items-center justify-center mb-2 ring-1 ring-pink-200">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <defs>
@@ -287,13 +244,7 @@
             <span class="text-[11px] text-slate-500">@hopesltautism</span>
           </a>
 
-          <!-- YouTube -->
-          <a
-            href="https://www.youtube.com/results?search_query=Hope+Speech+Autism+Care+Center+Sargodha"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-red-300 hover:shadow-md transition"
-          >
+          <a href="https://www.youtube.com/results?search_query=Hope+Speech+Autism+Care+Center+Sargodha" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-red-300 hover:shadow-md transition">
             <span class="w-11 h-11 rounded-full bg-red-50 flex items-center justify-center mb-2 ring-1 ring-red-200">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#FF0000" />
@@ -304,13 +255,7 @@
             <span class="text-[11px] text-slate-500">Videos &amp; Updates</span>
           </a>
 
-          <!-- Location -->
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Hope+Speech+Hearing+Autism+Care+Center+Annaxy+H-80+Jail+Road+Sargodha"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-rose-300 hover:shadow-md transition"
-          >
+          <a href="https://www.google.com/maps/search/?api=1&query=Hope+Speech+Hearing+Autism+Care+Center+Annaxy+H-80+Jail+Road+Sargodha" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center text-center p-4 rounded-2xl border border-slate-200 bg-white hover:border-rose-300 hover:shadow-md transition">
             <span class="w-11 h-11 rounded-full bg-rose-50 flex items-center justify-center mb-2 ring-1 ring-rose-200">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 2.25C8.55 2.25 5.75 5.05 5.75 8.5c0 4.65 6.25 13.25 6.25 13.25s6.25-8.6 6.25-13.25c0-3.45-2.8-6.25-6.25-6.25Z" fill="#EF4444" />
@@ -322,7 +267,7 @@
           </a>
         </div>
 
-        <!-- Copyable Call Number Bar -->
+        <!-- CALL NUMBER Card -->
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
@@ -331,7 +276,7 @@
               </svg>
             </span>
             <div>
-              <div id="lblCallLabel" class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">Call Number</div>
+              <div id="lblCallLabel" class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">CALL NUMBER</div>
               <a href="tel:03006105139" class="text-base font-extrabold text-slate-900 hover:text-indigo-700 select-all">
                 0300 6105139
               </a>
@@ -341,35 +286,48 @@
             <a href="tel:03006105139" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">
               Call
             </a>
-            <button
-              type="button"
-              onclick="copyNumber()"
-              class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition cursor-pointer"
-            >
+            <button type="button" onclick="copyNumber()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 transition cursor-pointer">
               Copy
             </button>
           </div>
         </div>
       </section>
 
-      <!-- Therapy & Support Services -->
+      <!-- OUR THERAPY & SUPPORT -->
       <section aria-labelledby="lblServicesTitle" class="mt-8">
         <h2 id="lblServicesTitle" class="mb-4 text-center text-xs font-extrabold tracking-[0.2em] uppercase text-slate-500">
-          Our Therapy &amp; Support
+          OUR THERAPY &amp; SUPPORT
         </h2>
         <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </section>
 
-      <!-- Share Card & QR Code Actions -->
+      <!-- SHARE CARD & QR CODE Actions -->
       <section class="grid grid-cols-2 gap-3 mt-7">
-        <button
-          type="button"
-          onclick="shareOnWhatsApp()"
-          class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer"
-        >
+        <button type="button" onclick="shareOnWhatsApp()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 active:scale-[0.99] transition cursor-pointer">
           <span>↗</span>
           <span id="lblShareBtn">SHARE CARD</span>
         </button>
 
-        <button
-          
+        <button type="button" onclick="openQrModal()" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 active:scale-[0.99] transition cursor-pointer">
+          <span>▣</span>
+          <span id="lblQrBtn">QR CODE</span>
+        </button>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-8 pt-5 border-t border-slate-100 text-center text-xs text-slate-500 space-y-1">
+        <p class="font-semibold text-slate-700">Annaxy/H-80, Jail Road, Sargodha • hopeslt.com</p>
+        <p id="lblFooterNote">HOPE | Speech, Hearing &amp; Autism Care Center — Sargodha</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg"></div>
+
+  <!-- TikTok Profile & Videos Modal -->
+  <div id="tiktokModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-xs items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)closeModal('tiktokModal')">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <div>
+          <h3 class
