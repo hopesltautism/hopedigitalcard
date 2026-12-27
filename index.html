@@ -80,7 +80,7 @@
     .social-icon svg { width: 22px; height: 22px; }
     .social-name { color: var(--ink); font-size: 13px; font-weight: 800; }
     .social-detail { margin-top: 3px; color: var(--muted); font-size: 10px; }
-    .web-badge { width: 43px; height: 43px; margin-bottom: 7px; }
+    .web-badge { display: block; width: 43px; height: 43px; flex: 0 0 auto; margin-bottom: 7px; overflow: hidden; }
     .phone-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 18px; background: #f7fafc; }
     .phone-info { display: flex; align-items: center; gap: 11px; }
     .phone-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #e6f6ed; color: #18875b; }
@@ -191,42 +191,54 @@
         </div>
       </header>
 
+      <svg width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" style="position:absolute;overflow:hidden">
+        <defs>
+          <g id="hope-logo-art">
+            <defs>
+              <path id="hope-ring-top" d="M 15 160 A 145 145 0 0 1 305 160"/>
+              <path id="hope-ring-bottom" d="M 15 160 A 145 145 0 0 0 305 160"/>
+            </defs>
+            <circle cx="160" cy="160" r="155" fill="#fff" stroke="#302f83" stroke-width="5"/>
+            <circle cx="160" cy="160" r="136" fill="none" stroke="#e52e38" stroke-width="3"/>
+            <circle cx="160" cy="160" r="122" fill="#30368f"/>
+            <text fill="#25285f" font-size="13" font-weight="700" font-style="italic" letter-spacing=".15" font-family="Georgia,serif">
+              <textPath href="#hope-ring-top" startOffset="50%" text-anchor="middle">*** Hope Speech - Hearing &amp; Autism Care Center ***</textPath>
+            </text>
+            <text fill="#25285f" font-size="19" font-weight="700" font-style="italic" letter-spacing="1.5" font-family="Georgia,serif">
+              <textPath href="#hope-ring-bottom" startOffset="50%" text-anchor="middle">Sargodha</textPath>
+            </text>
+            <g fill="#fff">
+              <path d="M107 117h34v29h-34zM145 78h34v68h-34zM183 105h34v41h-34z"/>
+              <path d="M78 149Q160 141 242 149v2Q160 146 78 151z"/>
+            </g>
+            <g fill="#10add6">
+              <path d="M113 123h7v7h-7zm0 12h7v7h-7zm13-12h7v7h-7zm0 12h7v7h-7z"/>
+              <path d="M152 85h8v8h-8zm14 0h8v8h-8zm-14 15h8v8h-8zm14 0h8v8h-8zm-14 15h8v8h-8zm14 0h8v8h-8z"/>
+              <path d="M190 112h7v7h-7zm13 0h7v7h-7zm-13 12h7v7h-7zm13 0h7v7h-7zm-13 12h7v7h-7zm13 0h7v7h-7z"/>
+            </g>
+            <text x="108" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="900" text-anchor="middle">H</text>
+            <text x="210" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="900" text-anchor="middle">P</text>
+            <text x="260" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="900" text-anchor="middle">E</text>
+            <g transform="translate(160 183)">
+              <circle r="27" fill="#30368f" stroke="#ffe500" stroke-width="5"/>
+              <path d="M0-24V0M0 0-21 12M0 0 21 12" fill="none" stroke="#ffe500" stroke-width="3.5" stroke-linecap="round"/>
+              <g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M-13-8c-4 0-6 3-5 7 1 3 4 4 4 8 0 3 2 5 5 4 3-1 2-5 0-7-2-1-3-3-3-5 0-2 3-3 4-1m-8-8c-2 2-3 5-2 7m14-4c1-4 5-5 7-2 4-1 7 2 5 5 3 3 1 7-3 7-2 4-7 3-8 0-4 0-5-5-2-7-2-2-1-5 1-6zm1 3c2 1 2 3 1 4m5-5c-1 2 0 4 2 4m-7 4c2-1 4 0 4 2"/>
+                <path d="M-9 9c1 3 4 5 7 5 2 0 4-1 6-3l-3-2 2-2-3-1 2-3-4 1-2-3-3 2-1 4z"/>
+                <path d="M7 8h3m-2-3 3-1m-3 7 3 1"/>
+              </g>
+            </g>
+            <text x="160" y="232" fill="#fff" font-family="Arial,sans-serif" font-size="16.5" font-weight="900" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs">SPEECH-HEARING &amp; AUTISM</text>
+            <text x="160" y="253" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="800" text-anchor="middle" textLength="145" lengthAdjust="spacingAndGlyphs">Care Center</text>
+          </g>
+        </defs>
+      </svg>
       <section class="hero" aria-label="HOPE Speech, Hearing and Autism Care Center">
         <div class="emblem-frame">
-          <svg viewBox="0 0 280 280" role="img" aria-labelledby="logo-title logo-desc" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 320 320" role="img" aria-labelledby="logo-title logo-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="logo-title">HOPE Speech - Hearing &amp; Autism Care Center</title>
-            <desc id="logo-desc">HOPE Care Center, Sargodha</desc>
-            <defs>
-              <path id="ring-top" d="M 30 140 A 110 110 0 1 1 250 140"/>
-              <path id="ring-bottom" d="M 40 140 A 100 100 0 0 0 240 140"/>
-            </defs>
-            <circle cx="140" cy="140" r="136" fill="#fff" stroke="#173d62" stroke-width="5"/>
-            <circle cx="140" cy="140" r="126" fill="none" stroke="#d9413a" stroke-width="3"/>
-            <circle cx="140" cy="140" r="119" fill="#fff" stroke="#173d62" stroke-width="2"/>
-            <text fill="#173d62" font-size="11.5" font-weight="700" letter-spacing=".15" font-family="Georgia,serif"><textPath href="#ring-top" startOffset="50%" text-anchor="middle">★ Hope Speech - Hearing &amp; Autism Care Center ★</textPath></text>
-            <text fill="#173d62" font-size="15" font-weight="700" letter-spacing="1" font-family="Georgia,serif"><textPath href="#ring-bottom" startOffset="50%" text-anchor="middle">Sargodha</textPath></text>
-            <circle cx="140" cy="140" r="94" fill="#173d62"/>
-            <g fill="#fff">
-              <path d="M76 118 140 85l64 33v5H76z"/>
-              <rect x="87" y="120" width="33" height="28" rx="2"/><rect x="124" y="94" width="32" height="54" rx="2"/>
-              <rect x="160" y="116" width="33" height="32" rx="2"/>
-              <rect x="98" y="135" width="9" height="13" fill="#173d62"/><rect x="135" y="133" width="10" height="15" fill="#173d62"/><rect x="171" y="135" width="10" height="13" fill="#173d62"/>
-            </g>
-            <g fill="#80d5f4">
-              <rect x="92" y="124" width="6" height="6"/><rect x="103" y="124" width="6" height="6"/><rect x="92" y="134" width="6" height="6"/><rect x="103" y="134" width="6" height="6"/>
-              <rect x="130" y="102" width="7" height="7"/><rect x="143" y="102" width="7" height="7"/><rect x="130" y="114" width="7" height="7"/><rect x="143" y="114" width="7" height="7"/>
-              <rect x="130" y="126" width="7" height="7"/><rect x="143" y="126" width="7" height="7"/>
-              <rect x="166" y="122" width="6" height="6"/><rect x="178" y="122" width="6" height="6"/><rect x="166" y="132" width="6" height="6"/><rect x="178" y="132" width="6" height="6"/>
-            </g>
-            <text x="89" y="180" fill="#fff" font-family="Arial,sans-serif" font-size="37" font-weight="900" text-anchor="middle">H</text>
-            <text x="192" y="180" fill="#fff" font-family="Arial,sans-serif" font-size="37" font-weight="900" text-anchor="middle">PE</text>
-            <g transform="translate(140 165)">
-              <circle r="23" fill="#173d62" stroke="#ffd64d" stroke-width="4"/>
-              <path d="M0-20V0M0 0 17 10M0 0-17 10" fill="none" stroke="#ffd64d" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M-10-7c0-5 5-5 5 0s-4 3-4 7m17-8c-3-4-8-2-7 2 1 3 6 2 8 5m-11 5c-4 0-5 5-1 7 3 2 7-1 5-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-            </g>
-            <text x="140" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="10.4" font-weight="800" text-anchor="middle" letter-spacing=".3">SPEECH-HEARING &amp; AUTISM</text>
-            <text x="140" y="221" fill="#fff" font-family="Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">Care Center</text>
+            <desc id="logo-desc">HOPE Care Center, Sargodha, with speech, hearing and autism icons</desc>
+            <use href="#hope-logo-art"/>
           </svg>
         </div>
         <h1 id="brandTitle">HOPE CENTER</h1>
@@ -239,11 +251,8 @@
         <h2 class="section-heading" id="connectHeading" data-i18n="connect">CONNECT WITH HOPE</h2>
         <div class="connect-grid">
           <a class="connect-card" href="https://hopeslt.com/" target="_blank" rel="noopener noreferrer" aria-label="Website hopeslt.com">
-            <svg class="web-badge" viewBox="0 0 64 64" role="img" aria-label="HOPE emblem">
-              <circle cx="32" cy="32" r="30" fill="#fff" stroke="#173d62" stroke-width="3"/>
-              <circle cx="32" cy="32" r="24" fill="#173d62"/>
-              <path d="m17 27 15-9 15 9v2H17z" fill="#fff"/><path d="M20 29h8v8h-8zm10-9h5v17h-5zm7 9h7v8h-7z" fill="#fff"/>
-              <text x="32" y="49" text-anchor="middle" fill="#ffd64d" font-size="8" font-weight="900" font-family="Arial">HOPE</text>
+            <svg class="web-badge" viewBox="0 0 320 320" role="img" aria-label="HOPE emblem">
+              <use href="#hope-logo-art"/>
             </svg>
             <span class="social-name" data-i18n="website">Website</span><span class="social-detail">hopeslt.com</span>
           </a>
